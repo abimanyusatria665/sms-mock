@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Help &amp; Support — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .faq-item { border-bottom: 1px solid var(--color-border-light); padding: 16px 0; }
+    .faq-q { font-weight: 600; font-size: 14px; margin-bottom: 6px; cursor: pointer; }
+    .faq-a { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+    .help-card { padding: 24px; text-align: center; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+    .help-card-icon { font-size: 32px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="help"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Help &amp; Support</span></div>
+      </header>
+      <div class="page-content" style="max-width:800px">
+        <div class="page-header" style="text-align:center">
+          <h1>How can we help?</h1>
+          <p>Cari jawaban atau hubungi tim support kami</p>
+        </div>
+        <form action="search.html" class="search-box" style="max-width:480px;margin:0 auto 32px;padding:12px 18px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" name="q" placeholder="Cari pertanyaan umum..." style="font-size:15px">
+        </form>
+        <div class="page-grid-3" style="margin-bottom:32px">
+          <div class="help-card">
+            <div class="help-card-icon">📚</div>
+            <div style="font-weight:600;margin-bottom:4px">Getting Started</div>
+            <div class="text-sm text-muted">Panduan untuk learner baru</div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon">💬</div>
+            <div style="font-weight:600;margin-bottom:4px">Live Chat</div>
+            <div class="text-sm text-muted">Respon dalam 5 menit</div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon">📧</div>
+            <div style="font-weight:600;margin-bottom:4px">Email Support</div>
+            <div class="text-sm text-muted">support@dygital.learn</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Frequently Asked Questions</span></div>
+          <div class="card-body">
+            <div class="faq-item">
+              <div class="faq-q">Bagaimana cara mengakses materi kursus?</div>
+              <div class="faq-a">Setelah enroll, buka My Courses → pilih kursus → klik lesson yang ingin dipelajari. Progress Anda tersimpan otomatis.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Apakah bisa mengulang quiz?</div>
+              <div class="faq-a">Tergantung pengaturan instruktur. Umumnya Anda memiliki 2–3 percobaan. Lihat detail di halaman quiz masing-masing.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Kapan sertifikat diterbitkan?</div>
+              <div class="faq-a">Sertifikat otomatis diterbitkan setelah menyelesaikan 100% konten kursus dan memenuhi syarat minimum grade (biasanya 70%).</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Bagaimana submit assignment?</div>
+              <div class="faq-a">Buka Assignments → pilih tugas → upload file atau paste link repository → klik Submit Assignment sebelum deadline.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Apakah video bisa didownload?</div>
+              <div class="faq-a">Untuk kebijakan hak cipta, video hanya bisa di-stream di platform. Anda dapat mengakses kapan saja selama terdaftar di kursus.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

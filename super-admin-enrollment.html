@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Enrollment — Super Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="enrollment" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Enrollment</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Super Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div><h1>Enrollment Management</h1><p>Seluruh enrollment di platform</p></div>
+          <a href="admin-enrollment-form.html" class="btn btn-primary btn-sm">+ Manual Enrollment</a>
+        </div>
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">1,248</div><div class="admin-stat-label">Total</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">1,102</div><div class="admin-stat-label">Active</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">86</div><div class="admin-stat-label">Pending</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">60</div><div class="admin-stat-label">Completed</div></div>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Student</th><th>Course</th><th>Institution</th><th>Tipe</th><th>Status</th><th>Progress</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sinta Dewi</strong></td><td>React &amp; Modern Frontend</td><td>Mana Digital</td><td>Self</td><td><span class="badge badge-success">Active</span></td><td>34%</td></tr>
+              <tr><td><strong>Fajar Nugroho</strong></td><td>TypeScript Mastery</td><td>Mana Digital</td><td>Manual</td><td><span class="badge badge-success">Active</span></td><td>12%</td></tr>
+              <tr><td><strong>Maya Sari</strong></td><td>DevOps &amp; Deployment</td><td>Mana Digital</td><td>Self</td><td><span class="badge badge-warning">Pending</span></td><td>0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Assignments — Instructor — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="assignment" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Assignment</span></div>
+        <div class="topbar-right"><span class="badge badge-info">Instructor</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div>
+            <h1>Assignment Management</h1>
+            <p>Buat assignment, set due date, dan kelola submission</p>
+          </div>
+          <a href="instructor-assignments-form.html" class="btn btn-primary btn-sm">+ Create Assignment</a>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <select class="select" style="max-width:320px">
+            <option selected>React &amp; Modern Frontend</option>
+            <option>Advanced React Patterns</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Assignment</th><th>Module</th><th>Due Date</th><th>Submitted</th><th>Graded</th><th>Pending</th><th>Max Score</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Build a Todo App</strong></td>
+                <td>Module 2: Hooks</td><td>10 Jun 2026</td>
+                <td>78/84</td><td>66</td>
+                <td><span class="badge badge-warning">12</span></td><td>100</td>
+                <td><div class="table-actions">
+                  <a href="instructor-assignments-form.html" class="btn btn-ghost btn-sm">Edit</a>
+                  <a href="instructor-grading.html" class="btn btn-ghost btn-sm">Grade</a>
+                </div></td>
+              </tr>
+              <tr>
+                <td><strong>Hooks Exercise</strong></td>
+                <td>Module 2: Hooks</td><td>5 Jun 2026</td>
+                <td>80/84</td><td>74</td>
+                <td><span class="badge badge-warning">6</span></td><td>50</td>
+                <td><div class="table-actions">
+                  <a href="instructor-assignments-form.html" class="btn btn-ghost btn-sm">Edit</a>
+                  <a href="instructor-grading.html" class="btn btn-ghost btn-sm">Grade</a>
+                </div></td>
+              </tr>
+              <tr>
+                <td><strong>Context API Task</strong></td>
+                <td>Module 3</td><td>15 Jun 2026</td>
+                <td>42/84</td><td>30</td>
+                <td><span class="badge badge-warning">12</span></td><td>100</td>
+                <td><div class="table-actions">
+                  <a href="instructor-assignments-form.html" class="btn btn-ghost btn-sm">Edit</a>
+                  <a href="instructor-grading.html" class="btn btn-ghost btn-sm">Grade</a>
+                </div></td>
+              </tr>
+              <tr>
+                <td><strong>Final Project — React App</strong></td>
+                <td>Module 4</td><td>30 Jun 2026</td>
+                <td>12/84</td><td>0</td>
+                <td><span class="badge badge-neutral">12</span></td><td>200</td>
+                <td><div class="table-actions">
+                  <a href="instructor-assignments-form.html" class="btn btn-ghost btn-sm">Edit</a>
+                  <a href="instructor-grading.html" class="btn btn-ghost btn-sm">Grade</a>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

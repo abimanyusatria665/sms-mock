@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>React &amp; Modern Frontend — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .course-hero { background: linear-gradient(135deg, #61dafb22, #5b5bd622); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px; border: 1px solid var(--color-border); }
+    .course-hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .module-list { list-style: none; }
+    .module-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; }
+    .module-header { padding: 14px 18px; background: var(--color-surface); font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; cursor: pointer; }
+    .module-lessons { padding: 0 18px 12px; }
+    .module-lesson { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; color: var(--color-text-secondary); }
+    .module-lesson a { color: inherit; }
+    .module-lesson a:hover { color: var(--color-primary); }
+    .module-lesson.done { color: var(--color-success); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="course-detail"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <span>My Courses</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="current">React &amp; Modern Frontend</span>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="course-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:10px">In Progress · 62%</span>
+              <h1>React &amp; Modern Frontend</h1>
+              <p style="color:var(--color-text-secondary);font-size:15px;margin-bottom:16px">Kuasai React dari dasar hingga advanced patterns. Bangun aplikasi modern dengan Hooks, Context, dan best practices industri.</p>
+              <div style="display:flex;gap:16px;font-size:13px;color:var(--color-text-muted)">
+                <span>👨‍🏫 Budi Santoso</span>
+                <span>📚 8 modules · 42 lessons</span>
+                <span>⏱ ~24 jam</span>
+                <span>⭐ 4.9 (128 reviews)</span>
+              </div>
+            </div>
+            <a href="lesson.html" class="btn btn-primary btn-lg">Continue Learning</a>
+          </div>
+          <div class="progress-bar" style="margin-top:20px;height:8px"><div class="progress-bar-fill" style="width:62%"></div></div>
+        </div>
+
+        <div class="page-grid-2">
+          <div>
+            <h2 style="font-size:16px;font-weight:600;margin-bottom:14px">Course Content</h2>
+            <ul class="module-list">
+              <li class="module-item">
+                <div class="module-header"><span>Module 1: React Fundamentals</span><span class="badge badge-success">Done</span></div>
+                <div class="module-lessons">
+                  <div class="module-lesson done">✓ JSX &amp; Components</div>
+                  <div class="module-lesson done">✓ Props &amp; State</div>
+                  <div class="module-lesson done">✓ Event Handling</div>
+                </div>
+              </li>
+              <li class="module-item">
+                <div class="module-header"><span>Module 2: Component Patterns</span><span class="badge badge-success">Done</span></div>
+                <div class="module-lessons">
+                  <div class="module-lesson done">✓ Composition vs Inheritance</div>
+                  <div class="module-lesson done">✓ Higher-Order Components</div>
+                </div>
+              </li>
+              <li class="module-item" style="border-color:var(--color-primary)">
+                <div class="module-header" style="background:var(--color-primary-subtle)"><span>Module 3: React Hooks</span><span class="badge badge-primary">62%</span></div>
+                <div class="module-lessons">
+                  <div class="module-lesson done">✓ Introduction to Hooks</div>
+                  <div class="module-lesson done">✓ useState Deep Dive</div>
+                  <div class="module-lesson"><a href="lesson.html">▶ useEffect Lifecycle</a></div>
+                  <div class="module-lesson"><a href="lesson.html">○ Cleanup Functions</a></div>
+                  <div class="module-lesson"><a href="quizzes.html">? Module 3 Quiz</a></div>
+                </div>
+              </li>
+              <li class="module-item">
+                <div class="module-header"><span>Module 4: State Management</span><span class="badge badge-neutral">Locked</span></div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Course Info</span></div>
+              <div class="card-body" style="font-size:13px">
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--color-border-light)"><span class="text-muted">Enrolled</span><strong>15 Jan 2026</strong></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--color-border-light)"><span class="text-muted">Deadline</span><strong>30 Jun 2026</strong></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--color-border-light)"><span class="text-muted">Certificate</span><strong>On completion</strong></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0"><span class="text-muted">Your grade</span><strong>A- (85.7)</strong></div>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Instructor</span></div>
+              <div class="card-body" style="display:flex;gap:12px;align-items:center">
+                <div class="avatar" style="width:48px;height:48px;font-size:16px">BS</div>
+                <div>
+                  <div style="font-weight:600">Budi Santoso</div>
+                  <div class="text-sm text-muted">Senior Frontend Engineer · 8 yrs</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Quick Access</span></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+                <a href="assignment.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">📝 Assignments (2)</a>
+                <a href="quizzes.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">❓ Quizzes (1)</a>
+                <a href="forum.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">💬 Forum</a>
+                <a href="grades.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">📊 Grades</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

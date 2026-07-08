@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Settings — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="settings"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Settings</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Account Settings</h1>
+          <p>Kelola profil, notifikasi, dan preferensi belajar Anda</p>
+        </div>
+        <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;max-width:900px">
+          <div class="card" style="padding:12px;height:fit-content">
+            <ul class="settings-nav">
+              <li class="settings-nav-item active">Profile</li>
+              <li class="settings-nav-item">Account</li>
+              <li class="settings-nav-item">Notifications</li>
+              <li class="settings-nav-item">Privacy</li>
+              <li class="settings-nav-item">Appearance</li>
+              <li class="settings-nav-item">Language</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Profile Information</span></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+                <div class="avatar" style="width:72px;height:72px;font-size:24px">AR</div>
+                <div>
+                  <button class="btn btn-secondary btn-sm">Change Avatar</button>
+                  <p class="text-xs text-muted" style="margin-top:6px">JPG, PNG max 2MB</p>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="form-group">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="input" value="Ahmad">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="input" value="Rizki">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="input" value="ahmad.rizki@email.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bio</label>
+                <textarea class="textarea" style="min-height:80px">Aspiring full-stack developer dari Bandung. Passionate tentang React dan modern web architecture.</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" class="input" value="Bandung, Indonesia">
+              </div>
+              <div class="form-group">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" class="input" value="https://github.com/ahmadrizki">
+              </div>
+              <div class="divider"></div>
+              <h3 style="font-size:15px;font-weight:600;margin-bottom:14px">Appearance</h3>
+              <p class="text-sm text-secondary" style="margin-bottom:14px">Pilih tema tampilan. Preferensi disimpan otomatis di perangkat ini.</p>
+              <div class="theme-pills" style="display:inline-flex;margin-bottom:8px">
+                <button type="button" class="theme-pill" data-theme-pill="light">☀️ Light</button>
+                <button type="button" class="theme-pill" data-theme-pill="dark">🌙 Dark</button>
+                <button type="button" class="theme-pill active" data-theme-pill="system">💻 System</button>
+              </div>
+              <p class="text-xs text-muted" style="margin-bottom:20px">Tema aktif: <strong data-theme-label>Light</strong></p>
+              <div class="divider"></div>
+              <h3 style="font-size:15px;font-weight:600;margin-bottom:14px">Notification Preferences</h3>
+              <label class="form-checkbox" style="margin-bottom:10px"><input type="checkbox" checked> Email: Assignment deadlines</label>
+              <label class="form-checkbox" style="margin-bottom:10px"><input type="checkbox" checked> Email: Grade posted</label>
+              <label class="form-checkbox" style="margin-bottom:10px"><input type="checkbox" checked> Push: Forum replies</label>
+              <label class="form-checkbox" style="margin-bottom:20px"><input type="checkbox"> Push: Marketing &amp; promotions</label>
+              <div style="display:flex;gap:10px">
+                <button class="btn btn-primary">Save Changes</button>
+                <button class="btn btn-secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

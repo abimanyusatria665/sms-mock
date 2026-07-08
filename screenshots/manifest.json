@@ -1,0 +1,336 @@
+{
+  "generatedAt": "2026-07-08T08:29:58.431Z",
+  "baseUrl": "http://localhost:8080",
+  "viewport": "1440x900",
+  "total": 65,
+  "success": 65,
+  "failed": 0,
+  "pages": [
+    {
+      "role": "auth",
+      "file": "index.html",
+      "screenshot": "screenshots/auth/index.png"
+    },
+    {
+      "role": "auth",
+      "file": "register.html",
+      "screenshot": "screenshots/auth/register.png"
+    },
+    {
+      "role": "auth",
+      "file": "forgot-password.html",
+      "screenshot": "screenshots/auth/forgot-password.png"
+    },
+    {
+      "role": "student",
+      "file": "dashboard.html",
+      "screenshot": "screenshots/student/dashboard.png"
+    },
+    {
+      "role": "student",
+      "file": "my-courses.html",
+      "screenshot": "screenshots/student/my-courses.png"
+    },
+    {
+      "role": "student",
+      "file": "courses.html",
+      "screenshot": "screenshots/student/courses.png"
+    },
+    {
+      "role": "student",
+      "file": "course-detail.html",
+      "screenshot": "screenshots/student/course-detail.png"
+    },
+    {
+      "role": "student",
+      "file": "enroll.html",
+      "screenshot": "screenshots/student/enroll.png"
+    },
+    {
+      "role": "student",
+      "file": "calendar.html",
+      "screenshot": "screenshots/student/calendar.png"
+    },
+    {
+      "role": "student",
+      "file": "lesson.html",
+      "screenshot": "screenshots/student/lesson.png"
+    },
+    {
+      "role": "student",
+      "file": "assignment.html",
+      "screenshot": "screenshots/student/assignment.png"
+    },
+    {
+      "role": "student",
+      "file": "quizzes.html",
+      "screenshot": "screenshots/student/quizzes.png"
+    },
+    {
+      "role": "student",
+      "file": "quiz.html",
+      "screenshot": "screenshots/student/quiz.png"
+    },
+    {
+      "role": "student",
+      "file": "quiz-review.html",
+      "screenshot": "screenshots/student/quiz-review.png"
+    },
+    {
+      "role": "student",
+      "file": "grades.html",
+      "screenshot": "screenshots/student/grades.png"
+    },
+    {
+      "role": "student",
+      "file": "certificates.html",
+      "screenshot": "screenshots/student/certificates.png"
+    },
+    {
+      "role": "student",
+      "file": "profile.html",
+      "screenshot": "screenshots/student/profile.png"
+    },
+    {
+      "role": "student",
+      "file": "notifications.html",
+      "screenshot": "screenshots/student/notifications.png"
+    },
+    {
+      "role": "student",
+      "file": "settings.html",
+      "screenshot": "screenshots/student/settings.png"
+    },
+    {
+      "role": "student",
+      "file": "help.html",
+      "screenshot": "screenshots/student/help.png"
+    },
+    {
+      "role": "student",
+      "file": "search.html",
+      "screenshot": "screenshots/student/search.png"
+    },
+    {
+      "role": "student",
+      "file": "messages.html",
+      "screenshot": "screenshots/student/messages.png"
+    },
+    {
+      "role": "student",
+      "file": "forum.html",
+      "screenshot": "screenshots/student/forum.png"
+    },
+    {
+      "role": "student",
+      "file": "forum-topic.html",
+      "screenshot": "screenshots/student/forum-topic.png"
+    },
+    {
+      "role": "student",
+      "file": "resources.html",
+      "screenshot": "screenshots/student/resources.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin.html",
+      "screenshot": "screenshots/admin/admin.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-users.html",
+      "screenshot": "screenshots/admin/admin-users.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-users-new.html",
+      "screenshot": "screenshots/admin/admin-users-new.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-users-form.html",
+      "screenshot": "screenshots/admin/admin-users-form.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-users-import.html",
+      "screenshot": "screenshots/admin/admin-users-import.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-courses.html",
+      "screenshot": "screenshots/admin/admin-courses.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-courses-new.html",
+      "screenshot": "screenshots/admin/admin-courses-new.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-courses-form.html",
+      "screenshot": "screenshots/admin/admin-courses-form.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-enrollment.html",
+      "screenshot": "screenshots/admin/admin-enrollment.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-enrollment-form.html",
+      "screenshot": "screenshots/admin/admin-enrollment-form.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-reports.html",
+      "screenshot": "screenshots/admin/admin-reports.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-report-course.html",
+      "screenshot": "screenshots/admin/admin-report-course.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-report-student.html",
+      "screenshot": "screenshots/admin/admin-report-student.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-report-completion.html",
+      "screenshot": "screenshots/admin/admin-report-completion.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-report-quiz.html",
+      "screenshot": "screenshots/admin/admin-report-quiz.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-report-assignment.html",
+      "screenshot": "screenshots/admin/admin-report-assignment.png"
+    },
+    {
+      "role": "admin",
+      "file": "admin-certificates.html",
+      "screenshot": "screenshots/admin/admin-certificates.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-dashboard.html",
+      "screenshot": "screenshots/instructor/instructor-dashboard.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-courses.html",
+      "screenshot": "screenshots/instructor/instructor-courses.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-courses-form.html",
+      "screenshot": "screenshots/instructor/instructor-courses-form.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-content.html",
+      "screenshot": "screenshots/instructor/instructor-content.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-content-lesson.html",
+      "screenshot": "screenshots/instructor/instructor-content-lesson.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-quiz.html",
+      "screenshot": "screenshots/instructor/instructor-quiz.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-quiz-form.html",
+      "screenshot": "screenshots/instructor/instructor-quiz-form.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-quiz-question.html",
+      "screenshot": "screenshots/instructor/instructor-quiz-question.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-assignments.html",
+      "screenshot": "screenshots/instructor/instructor-assignments.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-assignments-form.html",
+      "screenshot": "screenshots/instructor/instructor-assignments-form.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-progress.html",
+      "screenshot": "screenshots/instructor/instructor-progress.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-grading.html",
+      "screenshot": "screenshots/instructor/instructor-grading.png"
+    },
+    {
+      "role": "instructor",
+      "file": "instructor-reports.html",
+      "screenshot": "screenshots/instructor/instructor-reports.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-dashboard.html",
+      "screenshot": "screenshots/super-admin/super-admin-dashboard.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-users.html",
+      "screenshot": "screenshots/super-admin/super-admin-users.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-roles.html",
+      "screenshot": "screenshots/super-admin/super-admin-roles.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-courses.html",
+      "screenshot": "screenshots/super-admin/super-admin-courses.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-categories.html",
+      "screenshot": "screenshots/super-admin/super-admin-categories.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-enrollment.html",
+      "screenshot": "screenshots/super-admin/super-admin-enrollment.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-certificates.html",
+      "screenshot": "screenshots/super-admin/super-admin-certificates.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-reports.html",
+      "screenshot": "screenshots/super-admin/super-admin-reports.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-notifications.html",
+      "screenshot": "screenshots/super-admin/super-admin-notifications.png"
+    },
+    {
+      "role": "super-admin",
+      "file": "super-admin-settings.html",
+      "screenshot": "screenshots/super-admin/super-admin-settings.png"
+    }
+  ],
+  "errors": []
+}

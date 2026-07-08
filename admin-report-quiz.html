@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quiz Report — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-reports.html">Reports</a> / <span class="current">Quiz</span>
+        </div>
+        <div class="topbar-right"><button class="btn btn-secondary btn-sm">Export Excel</button></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Quiz Report</h1>
+          <p>Attempt, skor, dan passing rate per quiz</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">128</div><div class="admin-stat-label">Total Quizzes</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">4,820</div><div class="admin-stat-label">Total Attempts</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">78%</div><div class="admin-stat-label">Avg Score</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">81%</div><div class="admin-stat-label">Passing Rate</div></div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Quiz</th><th>Course</th><th>Attempts</th><th>Avg Score</th><th>Passing Grade</th><th>Pass Rate</th><th>Avg Time</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 3 — React Hooks</strong></td>
+                <td>React &amp; Modern Frontend</td>
+                <td>142</td><td>78%</td><td>70%</td>
+                <td><span class="badge badge-success">81%</span></td><td>18 min</td>
+              </tr>
+              <tr>
+                <td><strong>TypeScript Generics Quiz</strong></td>
+                <td>TypeScript Mastery</td>
+                <td>98</td><td>74%</td><td>75%</td>
+                <td><span class="badge badge-warning">68%</span></td><td>22 min</td>
+              </tr>
+              <tr>
+                <td><strong>Docker Basics Assessment</strong></td>
+                <td>DevOps &amp; Deployment</td>
+                <td>64</td><td>71%</td><td>70%</td>
+                <td><span class="badge badge-success">76%</span></td><td>15 min</td>
+              </tr>
+              <tr>
+                <td><strong>GraphQL Schema Design</strong></td>
+                <td>GraphQL APIs</td>
+                <td>42</td><td>82%</td><td>70%</td>
+                <td><span class="badge badge-success">88%</span></td><td>20 min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

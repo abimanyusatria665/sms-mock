@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Enroll — Advanced React Patterns — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="enroll"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="courses.html" style="color:var(--color-text-muted)">Course Catalog</a>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="current">Enroll</span>
+        </div>
+      </header>
+      <div class="page-content" style="max-width:800px">
+        <div class="card" style="overflow:hidden;margin-bottom:24px">
+          <div style="height:160px;background:linear-gradient(135deg,#61dafb33,#5b5bd6);display:flex;align-items:flex-end;padding:24px">
+            <div>
+              <span class="badge badge-neutral">Intermediate</span>
+              <h1 style="font-size:26px;font-weight:700;color:var(--color-text);margin-top:8px">Advanced React Patterns</h1>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size:15px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:20px">
+              Deep dive into advanced React patterns: render props, compound components, state machines, performance optimization, dan server components. Untuk developer yang sudah comfortable dengan Hooks dasar.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;font-size:13px">
+              <div><span class="text-muted">Instructor</span><div style="font-weight:600">Budi Santoso</div></div>
+              <div><span class="text-muted">Duration</span><div style="font-weight:600">18 hours</div></div>
+              <div><span class="text-muted">Modules</span><div style="font-weight:600">12 modules</div></div>
+              <div><span class="text-muted">Rating</span><div style="font-weight:600">4.9 ★ (284)</div></div>
+            </div>
+            <div class="divider"></div>
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:12px">What you'll learn</h3>
+            <ul style="font-size:14px;color:var(--color-text-secondary);margin-left:20px;line-height:1.8">
+              <li>Advanced composition patterns</li>
+              <li>Performance optimization with useMemo &amp; useCallback</li>
+              <li>State machines with useReducer</li>
+              <li>React Server Components overview</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+              <div>
+                <div style="font-size:28px;font-weight:700">Free</div>
+                <div class="text-sm text-muted">Included in your cohort plan</div>
+              </div>
+              <span class="badge badge-success">Available</span>
+            </div>
+            <a href="course-detail.html" class="btn btn-primary btn-lg" style="width:100%;margin-bottom:10px">Enroll Now — Start Learning</a>
+            <p class="text-xs text-muted" style="text-align:center">By enrolling, you agree to the course completion requirements and academic integrity policy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

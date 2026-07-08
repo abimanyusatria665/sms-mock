@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Notifications — Super Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="notifications" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Notifications</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Super Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Notification Configuration</h1>
+          <p>Template email &amp; in-app notification</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Email Templates</span><button class="btn btn-secondary btn-sm">+ New Template</button></div>
+            <table class="data-table">
+              <thead><tr><th>Template</th><th>Trigger</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>Welcome Email</strong></td><td>User registered</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+                <tr><td><strong>Enrollment Confirmation</strong></td><td>Course enrolled</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+                <tr><td><strong>Assignment Reminder</strong></td><td>Due date -2 days</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+                <tr><td><strong>Certificate Issued</strong></td><td>Course completed</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+                <tr><td><strong>Password Reset</strong></td><td>Forgot password</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">SMTP Settings</span></div>
+              <div class="card-body">
+                <div class="form-group"><label class="form-label">SMTP Host</label><input type="text" class="input" value="smtp.dygital.com"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div class="form-group"><label class="form-label">Port</label><input type="text" class="input" value="587"></div>
+                  <div class="form-group"><label class="form-label">Encryption</label><select class="select"><option selected>TLS</option><option>SSL</option></select></div>
+                </div>
+                <div class="form-group"><label class="form-label">From Email</label><input type="email" class="input" value="noreply@dygital.com"></div>
+                <button class="btn btn-secondary btn-sm">Test Connection</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">In-App Notifications</span></div>
+              <div class="card-body" style="font-size:13px">
+                <label class="form-checkbox" style="margin-bottom:10px;display:flex"><input type="checkbox" checked> Enrollment updates</label>
+                <label class="form-checkbox" style="margin-bottom:10px;display:flex"><input type="checkbox" checked> Assignment deadlines</label>
+                <label class="form-checkbox" style="margin-bottom:10px;display:flex"><input type="checkbox" checked> Grade posted</label>
+                <label class="form-checkbox" style="margin-bottom:10px;display:flex"><input type="checkbox" checked> Certificate issued</label>
+                <label class="form-checkbox" style="display:flex"><input type="checkbox"> System announcements</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

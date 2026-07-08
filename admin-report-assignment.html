@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Assignment Report — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-reports.html">Reports</a> / <span class="current">Assignment</span>
+        </div>
+        <div class="topbar-right"><button class="btn btn-secondary btn-sm">Export Excel</button></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Assignment Report</h1>
+          <p>Status submission dan penilaian assignment</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">86</div><div class="admin-stat-label">Total Assignments</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">1,420</div><div class="admin-stat-label">Submissions</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">94%</div><div class="admin-stat-label">Submission Rate</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">38</div><div class="admin-stat-label">Pending Grading</div></div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Assignment</th><th>Course</th><th>Due Date</th><th>Submitted</th><th>Graded</th><th>Pending</th><th>Avg Score</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Build a Todo App</strong></td>
+                <td>React &amp; Modern Frontend</td>
+                <td>10 Jun 2026</td>
+                <td>78/84</td><td>66</td>
+                <td><span class="badge badge-warning">12</span></td><td>82%</td>
+              </tr>
+              <tr>
+                <td><strong>Type System Exercise</strong></td>
+                <td>TypeScript Mastery</td>
+                <td>8 Jun 2026</td>
+                <td>58/62</td><td>58</td>
+                <td><span class="badge badge-success">0</span></td><td>79%</td>
+              </tr>
+              <tr>
+                <td><strong>Docker Compose Setup</strong></td>
+                <td>DevOps &amp; Deployment</td>
+                <td>12 Jun 2026</td>
+                <td>35/41</td><td>28</td>
+                <td><span class="badge badge-warning">7</span></td><td>76%</td>
+              </tr>
+              <tr>
+                <td><strong>GraphQL Resolver Task</strong></td>
+                <td>GraphQL APIs</td>
+                <td>15 Jun 2026</td>
+                <td>24/28</td><td>18</td>
+                <td><span class="badge badge-warning">6</span></td><td>84%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

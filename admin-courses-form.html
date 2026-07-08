@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Edit Course — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="courses" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-courses.html">Courses</a> / <span class="current">Edit Course</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-danger">Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div>
+            <h1>Edit Course</h1>
+            <p>React &amp; Modern Frontend</p>
+          </div>
+          <div class="admin-page-actions">
+            <a href="course-detail.html" class="btn btn-secondary btn-sm">Preview</a>
+            <button class="btn btn-ghost btn-sm" style="color:var(--color-danger,#e53e3e)">Archive</button>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Course Details</span></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Course Title</label>
+                <input type="text" class="input" value="React &amp; Modern Frontend">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="textarea" style="min-height:100px">Pelajari React dari dasar hingga advanced patterns. Mencakup hooks, context, performance optimization, dan best practices untuk production-ready apps.</textarea>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select class="select">
+                    <option selected>Web Development</option>
+                    <option>Data Science</option>
+                    <option>DevOps</option>
+                    <option>Design</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Instructor</label>
+                  <select class="select">
+                    <option selected>Budi Santoso</option>
+                    <option>Rizky Pratama</option>
+                    <option>Siti Rahayu</option>
+                    <option>Eko Prasetyo</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+                <div class="form-group">
+                  <label class="form-label">Difficulty</label>
+                  <select class="select">
+                    <option>Beginner</option>
+                    <option selected>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Duration</label>
+                  <input type="text" class="input" value="8 weeks">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select class="select">
+                    <option selected>Published</option>
+                    <option>Draft</option>
+                    <option>Archived</option>
+                  </select>
+                </div>
+              </div>
+              <label class="form-checkbox" style="margin-bottom:20px">
+                <input type="checkbox" checked> Enable self enrollment
+              </label>
+              <label class="form-checkbox" style="margin-bottom:20px">
+                <input type="checkbox" checked> Issue certificate on completion
+              </label>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary">Save Course</button>
+                <a href="admin-courses.html" class="btn btn-secondary">Cancel</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-form-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Thumbnail</span></div>
+              <div class="card-body">
+                <div class="thumb-upload" style="background:linear-gradient(135deg,#61dafb33,#282c34);border-style:solid">
+                  <span style="font-size:24px">⚛️</span>
+                  <span>Change thumbnail</span>
+                </div>
+                <p class="text-xs text-muted" style="margin-top:8px">PNG, JPG · 1280×720 recommended</p>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-header"><span class="card-title">Course Stats</span></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Modules</span><strong>12</strong></div>
+                <div class="report-metric-row"><span>Lessons</span><strong>48</strong></div>
+                <div class="report-metric-row"><span>Enrolled</span><strong>84</strong></div>
+                <div class="report-metric-row"><span>Completion</span><strong>62%</strong></div>
+                <div class="report-metric-row"><span>Created</span><strong>15 Jan 2026</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

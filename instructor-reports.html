@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reports — Instructor — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Reports</span></div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm">Export Excel</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Instructor Reports</h1>
+          <p>Laporan untuk course yang Anda ajar</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <select class="select" style="max-width:320px">
+            <option>All My Courses</option>
+            <option selected>React &amp; Modern Frontend</option>
+            <option>Advanced React Patterns</option>
+          </select>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+          <div class="admin-stat"><div class="admin-stat-value">84</div><div class="admin-stat-label">Students</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">62%</div><div class="admin-stat-label">Completion</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">78%</div><div class="admin-stat-label">Quiz Avg</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">82%</div><div class="admin-stat-label">Assignment Avg</div></div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Completion by Module</span></div>
+            <div class="card-body">
+              <div class="bar-chart">
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:90%"></div><span class="bar-chart-label">Mod 1</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:75%"></div><span class="bar-chart-label">Mod 2</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:55%"></div><span class="bar-chart-label">Mod 3</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:35%"></div><span class="bar-chart-label">Mod 4</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Quiz Performance</span></div>
+            <div class="card-body" style="font-size:13px">
+              <div class="report-metric-row"><span>Module 3 — React Hooks</span><strong>78% avg · 81% pass</strong></div>
+              <div class="report-metric-row"><span>Module 1 — Fundamentals</span><strong>85% avg · 92% pass</strong></div>
+              <div class="report-metric-row"><span>Advanced Patterns</span><strong>72% avg · 68% pass</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Assignment Submission Rate</span></div>
+          <table class="data-table">
+            <thead><tr><th>Assignment</th><th>Due Date</th><th>Submitted</th><th>Graded</th><th>Avg Score</th><th>On-time Rate</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Build a Todo App</strong></td><td>10 Jun 2026</td><td>78/84</td><td>66</td><td>82%</td><td><span class="badge badge-success">93%</span></td></tr>
+              <tr><td><strong>Hooks Exercise</strong></td><td>5 Jun 2026</td><td>80/84</td><td>74</td><td>79%</td><td><span class="badge badge-success">95%</span></td></tr>
+              <tr><td><strong>Context API Task</strong></td><td>15 Jun 2026</td><td>42/84</td><td>30</td><td>84%</td><td><span class="badge badge-warning">50%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

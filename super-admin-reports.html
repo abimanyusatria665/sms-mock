@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reports — Super Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Reports</span></div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm">Export Excel</button>
+          <button class="btn btn-secondary btn-sm">Export PDF</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>System Reports</h1>
+          <p>Laporan platform-wide — semua institusi</p>
+        </div>
+        <div class="page-grid-3" style="margin-bottom:24px">
+          <a href="admin-report-course.html" class="card report-link-card"><div class="card-title">📊 Course Report</div><p class="text-sm text-muted" style="margin-bottom:12px">Statistik per course</p><span class="text-sm" style="font-weight:600;color:var(--color-primary)">View →</span></a>
+          <a href="admin-report-student.html" class="card report-link-card"><div class="card-title">👥 Student Report</div><p class="text-sm text-muted" style="margin-bottom:12px">Performa per student</p><span class="text-sm" style="font-weight:600;color:var(--color-primary)">View →</span></a>
+          <a href="admin-report-completion.html" class="card report-link-card"><div class="card-title">✅ Completion Report</div><p class="text-sm text-muted" style="margin-bottom:12px">Tingkat penyelesaian</p><span class="text-sm" style="font-weight:600;color:var(--color-primary)">View →</span></a>
+          <a href="admin-report-quiz.html" class="card report-link-card"><div class="card-title">❓ Quiz Report</div><p class="text-sm text-muted" style="margin-bottom:12px">Quiz attempts &amp; scores</p><span class="text-sm" style="font-weight:600;color:var(--color-primary)">View →</span></a>
+          <a href="admin-report-assignment.html" class="card report-link-card"><div class="card-title">📝 Assignment Report</div><p class="text-sm text-muted" style="margin-bottom:12px">Submission &amp; grading</p><span class="text-sm" style="font-weight:600;color:var(--color-primary)">View →</span></a>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Platform Overview</span></div>
+          <table class="data-table">
+            <thead><tr><th>Metric</th><th>Value</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Total Users</strong></td><td>312</td><td><span class="badge badge-success">+12%</span></td></tr>
+              <tr><td><strong>Active Courses</strong></td><td>34</td><td><span class="badge badge-success">+3</span></td></tr>
+              <tr><td><strong>Total Enrollments</strong></td><td>1,248</td><td><span class="badge badge-success">+8%</span></td></tr>
+              <tr><td><strong>Certificates Issued</strong></td><td>186</td><td><span class="badge badge-success">+24</span></td></tr>
+              <tr><td><strong>Avg Completion Rate</strong></td><td>58%</td><td><span class="badge badge-success">+4.2%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Roles &amp; Permissions — Super Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="roles" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Roles</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Super Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div>
+            <h1>Roles &amp; Permissions</h1>
+            <p>RBAC matrix — atur akses per role</p>
+          </div>
+          <button class="btn btn-primary btn-sm">+ Create Role</button>
+        </div>
+
+        <div class="page-grid-4" style="margin-bottom:24px">
+          <div class="card" style="padding:16px;text-align:center"><div style="font-size:24px;font-weight:700">1</div><div class="text-sm text-muted">Super Admin</div></div>
+          <div class="card" style="padding:16px;text-align:center"><div style="font-size:24px;font-weight:700">4</div><div class="text-sm text-muted">Admin</div></div>
+          <div class="card" style="padding:16px;text-align:center"><div style="font-size:24px;font-weight:700">12</div><div class="text-sm text-muted">Instructor</div></div>
+          <div class="card" style="padding:16px;text-align:center"><div style="font-size:24px;font-weight:700">295</div><div class="text-sm text-muted">Student</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Permission Matrix</span><button class="btn btn-ghost btn-sm">Edit Permissions</button></div>
+          <div style="overflow-x:auto">
+            <table class="rbac-matrix">
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Super Admin</th>
+                  <th>Admin</th>
+                  <th>Instructor</th>
+                  <th>Student</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Manage Users</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Manage Roles</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Manage Courses</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Manage Categories</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Manage Enrollment</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Create Quiz / Assignment</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Grade Submissions</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td></tr>
+                <tr><td>View Reports</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td></tr>
+                <tr><td>System Settings</td><td class="rbac-check">✓</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td><td class="rbac-cross">—</td></tr>
+                <tr><td>Take Courses</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td></tr>
+                <tr><td>Download Certificate</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td><td class="rbac-check">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

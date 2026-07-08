@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Certificates — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="certificates" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Certificates</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Certificate Management</h1>
+          <p>PDF certificate, nomor sertifikat, dan download</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">186</div><div class="admin-stat-label">Total Issued</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">24</div><div class="admin-stat-label">This Month</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">12</div><div class="admin-stat-label">Courses with Certificate</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <div class="admin-toolbar">
+            <form class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" placeholder="Cari nomor sertifikat atau nama student...">
+            </form>
+            <select class="select" style="width:auto">
+              <option>Semua Course</option>
+              <option>React &amp; Modern Frontend</option>
+              <option>TypeScript Mastery</option>
+              <option>UI/UX Design Fundamentals</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="page-grid-3" style="margin-bottom:24px">
+          <div class="card" style="overflow:hidden">
+            <div class="cert-admin-preview">
+              <span style="font-size:28px;position:relative;z-index:1">🏆</span>
+              <h4>React &amp; Modern Frontend</h4>
+              <p>Certificate of Completion</p>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div>
+                  <div class="text-sm" style="font-weight:600">DL-2026-00421</div>
+                  <div class="text-xs text-muted">Ahmad Rizki · 28 Mei 2026</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">PDF</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div class="cert-admin-preview">
+              <span style="font-size:28px;position:relative;z-index:1">🏆</span>
+              <h4>TypeScript Mastery</h4>
+              <p>Certificate of Completion</p>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div>
+                  <div class="text-sm" style="font-weight:600">DL-2026-00398</div>
+                  <div class="text-xs text-muted">Sinta Dewi · 22 Mei 2026</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">PDF</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div class="cert-admin-preview">
+              <span style="font-size:28px;position:relative;z-index:1">🏆</span>
+              <h4>UI/UX Design Fundamentals</h4>
+              <p>Certificate of Completion</p>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div>
+                  <div class="text-sm" style="font-weight:600">DL-2026-00355</div>
+                  <div class="text-xs text-muted">Fajar Nugroho · 15 Mei 2026</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">All Certificates</span></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Certificate No.</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Issued Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DL-2026-00421</strong></td>
+                <td>Ahmad Rizki</td>
+                <td>React &amp; Modern Frontend</td>
+                <td>A</td>
+                <td>28 Mei 2026</td>
+                <td><div class="table-actions"><button class="btn btn-ghost btn-sm">Download</button><button class="btn btn-ghost btn-sm">Regenerate</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>DL-2026-00398</strong></td>
+                <td>Sinta Dewi</td>
+                <td>TypeScript Mastery</td>
+                <td>A</td>
+                <td>22 Mei 2026</td>
+                <td><div class="table-actions"><button class="btn btn-ghost btn-sm">Download</button><button class="btn btn-ghost btn-sm">Regenerate</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>DL-2026-00355</strong></td>
+                <td>Fajar Nugroho</td>
+                <td>UI/UX Design Fundamentals</td>
+                <td>B+</td>
+                <td>15 Mei 2026</td>
+                <td><div class="table-actions"><button class="btn btn-ghost btn-sm">Download</button><button class="btn btn-ghost btn-sm">Regenerate</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>DL-2026-00312</strong></td>
+                <td>Kevin Tan</td>
+                <td>GraphQL APIs</td>
+                <td>A</td>
+                <td>8 Mei 2026</td>
+                <td><div class="table-actions"><button class="btn btn-ghost btn-sm">Download</button><button class="btn btn-ghost btn-sm">Regenerate</button></div></td>
+              </tr>
+              <tr>
+                <td><strong>DL-2026-00289</strong></td>
+                <td>Maya Sari</td>
+                <td>PostgreSQL for Developers</td>
+                <td>A-</td>
+                <td>1 Mei 2026</td>
+                <td><div class="table-actions"><button class="btn btn-ghost btn-sm">Download</button><button class="btn btn-ghost btn-sm">Regenerate</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pagination">
+            <span>Showing 1–5 of 186 certificates</span>
+            <div class="pagination-btns">
+              <button class="btn btn-secondary btn-sm" disabled>Previous</button>
+              <button class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

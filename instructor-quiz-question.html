@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Add Questions — Instructor — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="quiz" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="instructor-dashboard.html">Instructor</a> /
+          <a href="instructor-quiz.html">Quiz</a> /
+          <a href="instructor-quiz-form.html">Module 3 — React Hooks</a> /
+          <span class="current">Add Questions</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-info">Instructor</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div>
+            <h1>Add Questions</h1>
+            <p>Tambah banyak pertanyaan sekaligus · Module 3 — React Hooks Quiz</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="add-question-btn">+ Add Question</button>
+        </div>
+
+        <div class="admin-form-grid">
+          <div>
+            <div id="questions-list" class="question-blocks">
+              <!-- Question 1 - MCQ (pre-filled) -->
+              <div class="question-block" data-type="mcq" data-index="0">
+                <div class="question-block-header">
+                  <span class="question-block-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span class="question-block-num">Question #11</span>
+                  </span>
+                  <button type="button" class="btn btn-ghost btn-sm question-remove-btn" style="color:var(--color-danger,#e53e3e)">Remove</button>
+                </div>
+                <div class="question-block-body">
+                  <div class="quiz-type-tabs">
+                    <button type="button" class="quiz-type-tab active" data-type="mcq">Multiple Choice<span>Pilih 1 jawaban benar</span></button>
+                    <button type="button" class="quiz-type-tab" data-type="tf">True / False<span>Benar atau Salah</span></button>
+                  </div>
+                  <div class="q-mcq-body">
+                    <div class="form-group">
+                      <label class="form-label">Question</label>
+                      <textarea class="textarea q-text" style="min-height:72px" placeholder="Tulis pertanyaan...">Apa yang terjadi jika dependency array pada useEffect dihilangkan?</textarea>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px">
+                      <div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="2" min="1"></div>
+                    </div>
+                    <label class="form-label">Answer Options</label>
+                    <p class="form-hint" style="margin-bottom:10px">Tandai radio untuk jawaban benar</p>
+                    <div class="q-options">
+                      <div class="quiz-option-input"><input type="radio" name="correct-0" checked><input type="text" class="input" value="Effect berjalan setiap render"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+                      <div class="quiz-option-input"><input type="radio" name="correct-0"><input type="text" class="input" value="Effect tidak pernah berjalan"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+                      <div class="quiz-option-input"><input type="radio" name="correct-0"><input type="text" class="input" value="Effect hanya berjalan saat mount"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm add-option-btn" style="margin:10px 0 16px">+ Add Option</button>
+                    <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px" placeholder="Penjelasan setelah submit...">Tanpa dependency array, useEffect dijalankan setiap re-render.</textarea></div>
+                  </div>
+                  <div class="q-tf-body" style="display:none">
+                    <div class="form-group"><label class="form-label">Question</label><textarea class="textarea q-text" style="min-height:72px" placeholder="Pernyataan true/false..."></textarea></div>
+                    <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px"><div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="1" min="1"></div></div>
+                    <label class="form-label">Correct Answer</label>
+                    <div style="display:flex;gap:12px;margin-bottom:16px">
+                      <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" name="tf-0" value="true" checked> True</label>
+                      <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" name="tf-0" value="false"> False</label>
+                    </div>
+                    <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 2 - T/F (pre-filled) -->
+              <div class="question-block" data-type="tf" data-index="1">
+                <div class="question-block-header">
+                  <span class="question-block-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span class="question-block-num">Question #12</span>
+                  </span>
+                  <button type="button" class="btn btn-ghost btn-sm question-remove-btn" style="color:var(--color-danger,#e53e3e)">Remove</button>
+                </div>
+                <div class="question-block-body">
+                  <div class="quiz-type-tabs">
+                    <button type="button" class="quiz-type-tab" data-type="mcq">Multiple Choice<span>Pilih 1 jawaban benar</span></button>
+                    <button type="button" class="quiz-type-tab active" data-type="tf">True / False<span>Benar atau Salah</span></button>
+                  </div>
+                  <div class="q-mcq-body" style="display:none">
+                    <div class="form-group"><label class="form-label">Question</label><textarea class="textarea q-text" style="min-height:72px"></textarea></div>
+                    <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px"><div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="2" min="1"></div></div>
+                    <label class="form-label">Answer Options</label>
+                    <div class="q-options">
+                      <div class="quiz-option-input"><input type="radio" name="correct-1" checked><input type="text" class="input" placeholder="Opsi 1"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+                      <div class="quiz-option-input"><input type="radio" name="correct-1"><input type="text" class="input" placeholder="Opsi 2"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm add-option-btn" style="margin:10px 0 16px">+ Add Option</button>
+                    <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px"></textarea></div>
+                  </div>
+                  <div class="q-tf-body">
+                    <div class="form-group">
+                      <label class="form-label">Question</label>
+                      <textarea class="textarea q-text" style="min-height:72px">Cleanup function pada useEffect selalu dijalankan sebelum component unmount.</textarea>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px">
+                      <div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="1" min="1"></div>
+                    </div>
+                    <label class="form-label">Correct Answer</label>
+                    <div style="display:flex;gap:12px;margin-bottom:16px">
+                      <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" name="tf-1" value="true" checked> True</label>
+                      <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" name="tf-1" value="false"> False</label>
+                    </div>
+                    <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px">Cleanup dijalankan sebelum unmount dan sebelum effect berikutnya.</textarea></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-block-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="add-question-btn-bottom">+ Add Another Question</button>
+              <button type="button" class="btn btn-primary">Save All Questions</button>
+              <a href="instructor-quiz-form.html" class="btn btn-secondary">Cancel</a>
+            </div>
+          </div>
+
+          <div class="admin-form-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Summary</span></div>
+              <div class="card-body">
+                <div id="question-summary">
+                  <div class="question-summary-item"><span>Q11 · MCQ</span><strong>2 pt</strong></div>
+                  <div class="question-summary-item"><span>Q12 · T/F</span><strong>1 pt</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-header"><span class="card-title">Quiz Info</span></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Quiz</span><strong>Module 3 — React Hooks</strong></div>
+                <div class="report-metric-row"><span>Total questions</span><strong id="total-question-count">12</strong></div>
+                <div class="report-metric-row"><span>Total points</span><strong id="total-points">21 pts</strong></div>
+                <div class="report-metric-row"><span>Passing grade</span><strong>70%</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template for new question blocks -->
+  <template id="question-template">
+    <div class="question-block" data-type="mcq">
+      <div class="question-block-header">
+        <span class="question-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="question-block-num">Question #</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm question-remove-btn" style="color:var(--color-danger,#e53e3e)">Remove</button>
+      </div>
+      <div class="question-block-body">
+        <div class="quiz-type-tabs">
+          <button type="button" class="quiz-type-tab active" data-type="mcq">Multiple Choice<span>Pilih 1 jawaban benar</span></button>
+          <button type="button" class="quiz-type-tab" data-type="tf">True / False<span>Benar atau Salah</span></button>
+        </div>
+        <div class="q-mcq-body">
+          <div class="form-group"><label class="form-label">Question</label><textarea class="textarea q-text" style="min-height:72px" placeholder="Tulis pertanyaan..."></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px"><div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="2" min="1"></div></div>
+          <label class="form-label">Answer Options</label>
+          <div class="q-options">
+            <div class="quiz-option-input"><input type="radio" checked><input type="text" class="input" placeholder="Opsi jawaban benar"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+            <div class="quiz-option-input"><input type="radio"><input type="text" class="input" placeholder="Opsi jawaban"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+            <div class="quiz-option-input"><input type="radio"><input type="text" class="input" placeholder="Opsi jawaban"><button type="button" class="btn btn-ghost btn-sm remove-option-btn">✕</button></div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm add-option-btn" style="margin:10px 0 16px">+ Add Option</button>
+          <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px" placeholder="Penjelasan setelah submit..."></textarea></div>
+        </div>
+        <div class="q-tf-body" style="display:none">
+          <div class="form-group"><label class="form-label">Question</label><textarea class="textarea q-text" style="min-height:72px" placeholder="Pernyataan true/false..."></textarea></div>
+          <div style="display:grid;grid-template-columns:1fr 100px;gap:12px;margin-bottom:16px"><div class="form-group" style="margin:0"><label class="form-label">Points</label><input type="number" class="input q-points" value="1" min="1"></div></div>
+          <label class="form-label">Correct Answer</label>
+          <div style="display:flex;gap:12px;margin-bottom:16px">
+            <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" value="true" checked> True</label>
+            <label class="quiz-option" style="flex:1;cursor:pointer;margin:0"><input type="radio" value="false"> False</label>
+          </div>
+          <div class="form-group" style="margin:0"><label class="form-label">Explanation (opsional)</label><textarea class="textarea" style="min-height:50px"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+  <script src="js/quiz-question-form.js"></script>
+  <script>
+    document.getElementById('add-question-btn-bottom')?.addEventListener('click', function () {
+      document.getElementById('add-question-btn')?.click();
+    });
+  </script>
+</body>
+</html>

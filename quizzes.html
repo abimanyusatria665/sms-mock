@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quizzes — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .quiz-list-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-list-stat {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    .quiz-list-stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .quiz-list-stat-label {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .quiz-filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-filter-tab {
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      color: var(--color-text-secondary);
+      transition: all var(--transition);
+    }
+
+    .quiz-filter-tab:hover,
+    .quiz-filter-tab.active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+
+    .quiz-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 22px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      margin-bottom: 12px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .quiz-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-card.is-locked {
+      opacity: 0.65;
+    }
+
+    .quiz-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      background: var(--color-warning-light);
+    }
+
+    .quiz-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quiz-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .quiz-card-course {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-card-meta span {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--color-border-light);
+    }
+
+    .quiz-card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      .quiz-list-stats { grid-template-columns: repeat(2, 1fr); }
+      .quiz-card { flex-direction: column; }
+      .quiz-card-actions { flex-direction: row; width: 100%; }
+      .quiz-card-actions .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="quiz" data-role="student"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Quizzes</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>My Quizzes</h1>
+          <p>Pilih quiz yang ingin dikerjakan atau review hasil attempt sebelumnya</p>
+        </div>
+
+        <div class="quiz-list-stats">
+          <div class="quiz-list-stat">
+            <div class="quiz-list-stat-value">5</div>
+            <div class="quiz-list-stat-label">Total Quiz</div>
+          </div>
+          <div class="quiz-list-stat">
+            <div class="quiz-list-stat-value" style="color:var(--color-warning)">2</div>
+            <div class="quiz-list-stat-label">Belum Dikerjakan</div>
+          </div>
+          <div class="quiz-list-stat">
+            <div class="quiz-list-stat-value" style="color:var(--color-success)">2</div>
+            <div class="quiz-list-stat-label">Lulus</div>
+          </div>
+          <div class="quiz-list-stat">
+            <div class="quiz-list-stat-value">82%</div>
+            <div class="quiz-list-stat-label">Rata-rata Skor</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px;margin-bottom:20px">
+          <select class="select" style="max-width:320px">
+            <option selected>Semua Course</option>
+            <option>React &amp; Modern Frontend</option>
+            <option>TypeScript Mastery</option>
+            <option>DevOps &amp; Deployment</option>
+          </select>
+        </div>
+
+        <div class="quiz-filter-tabs">
+          <button class="quiz-filter-tab active" data-filter="all">Semua (5)</button>
+          <button class="quiz-filter-tab" data-filter="available">Tersedia (2)</button>
+          <button class="quiz-filter-tab" data-filter="completed">Selesai (2)</button>
+          <button class="quiz-filter-tab" data-filter="locked">Terkunci (1)</button>
+        </div>
+
+        <!-- Available -->
+        <article class="quiz-card" data-status="available">
+          <div class="quiz-card-icon">❓</div>
+          <div class="quiz-card-body">
+            <div class="quiz-card-title">Module 3 Quiz — React Hooks</div>
+            <div class="quiz-card-course">React &amp; Modern Frontend · Module 3</div>
+            <div class="quiz-card-meta">
+              <span>8 pertanyaan</span>
+              <span>15 menit</span>
+              <span>Passing 70%</span>
+              <span>2 percobaan</span>
+              <span>Due 10 Jun 2026</span>
+            </div>
+          </div>
+          <div class="quiz-card-actions">
+            <span class="badge badge-warning">Belum dikerjakan</span>
+            <a href="quiz.html" class="btn btn-primary btn-sm">Mulai Quiz</a>
+          </div>
+        </article>
+
+        <article class="quiz-card" data-status="available">
+          <div class="quiz-card-icon">❓</div>
+          <div class="quiz-card-body">
+            <div class="quiz-card-title">Docker Basics Assessment</div>
+            <div class="quiz-card-course">DevOps &amp; Deployment · Module 2</div>
+            <div class="quiz-card-meta">
+              <span>10 pertanyaan</span>
+              <span>20 menit</span>
+              <span>Passing 70%</span>
+              <span>3 percobaan</span>
+              <span>Due 18 Jun 2026</span>
+            </div>
+          </div>
+          <div class="quiz-card-actions">
+            <span class="badge badge-warning">Belum dikerjakan</span>
+            <a href="quiz.html" class="btn btn-primary btn-sm">Mulai Quiz</a>
+          </div>
+        </article>
+
+        <!-- Completed -->
+        <article class="quiz-card" data-status="completed">
+          <div class="quiz-card-icon" style="background:var(--color-success-light)">✓</div>
+          <div class="quiz-card-body">
+            <div class="quiz-card-title">Module 1 Quiz — React Fundamentals</div>
+            <div class="quiz-card-course">React &amp; Modern Frontend · Module 1</div>
+            <div class="quiz-card-meta">
+              <span>Skor terakhir: 92%</span>
+              <span>Lulus</span>
+              <span>1 percobaan digunakan</span>
+              <span>Diselesaikan 28 Mei 2026</span>
+            </div>
+          </div>
+          <div class="quiz-card-actions">
+            <span class="badge badge-success">Lulus · 92%</span>
+            <a href="quiz-review.html" class="btn btn-secondary btn-sm">Review Jawaban</a>
+          </div>
+        </article>
+
+        <article class="quiz-card" data-status="completed">
+          <div class="quiz-card-icon" style="background:var(--color-success-light)">✓</div>
+          <div class="quiz-card-body">
+            <div class="quiz-card-title">TypeScript Types Quiz</div>
+            <div class="quiz-card-course">TypeScript Mastery · Module 1</div>
+            <div class="quiz-card-meta">
+              <span>Skor terakhir: 78%</span>
+              <span>Lulus</span>
+              <span>2 percobaan digunakan</span>
+              <span>Diselesaikan 20 Mei 2026</span>
+            </div>
+          </div>
+          <div class="quiz-card-actions">
+            <span class="badge badge-success">Lulus · 78%</span>
+            <a href="quiz-review.html" class="btn btn-secondary btn-sm">Review Jawaban</a>
+          </div>
+        </article>
+
+        <!-- Locked -->
+        <article class="quiz-card is-locked" data-status="locked">
+          <div class="quiz-card-icon" style="background:var(--color-border-light)">🔒</div>
+          <div class="quiz-card-body">
+            <div class="quiz-card-title">Module 4 Quiz — State Management</div>
+            <div class="quiz-card-course">React &amp; Modern Frontend · Module 4</div>
+            <div class="quiz-card-meta">
+              <span>12 pertanyaan</span>
+              <span>25 menit</span>
+              <span>Passing 75%</span>
+              <span>Selesaikan Module 4 dulu</span>
+            </div>
+          </div>
+          <div class="quiz-card-actions">
+            <span class="badge badge-neutral">Terkunci</span>
+            <button class="btn btn-secondary btn-sm" disabled>Belum tersedia</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+  <script>
+    document.querySelectorAll('.quiz-filter-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.quiz-filter-tab').forEach(function(t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        var filter = tab.dataset.filter;
+        document.querySelectorAll('.quiz-card').forEach(function(card) {
+          card.style.display = (filter === 'all' || card.dataset.status === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

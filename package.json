@@ -1,0 +1,17 @@
+{
+  "name": "mock",
+  "version": "1.0.0",
+  "description": "Mockup LMS statis (24 halaman) — referensi desain untuk aplikasi Next.js di root repo.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "screenshots": "node scripts/screenshot-all.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

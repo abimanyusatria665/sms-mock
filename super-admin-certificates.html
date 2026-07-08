@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Certificates — Super Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="certificates" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Certificates</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Super Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Certificate Management</h1>
+          <p>Seluruh sertifikat yang diterbitkan di platform</p>
+        </div>
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">186</div><div class="admin-stat-label">Total Issued</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">24</div><div class="admin-stat-label">This Month</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">12</div><div class="admin-stat-label">Courses</div></div>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Certificate No.</th><th>Student</th><th>Course</th><th>Institution</th><th>Issued</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>DL-2026-00421</strong></td><td>Ahmad Rizki</td><td>React &amp; Modern Frontend</td><td>Mana Digital</td><td>28 Mei 2026</td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+              <tr><td><strong>DL-2026-00398</strong></td><td>Sinta Dewi</td><td>TypeScript Mastery</td><td>Mana Digital</td><td>22 Mei 2026</td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+              <tr><td><strong>DL-2026-00355</strong></td><td>Fajar Nugroho</td><td>UI/UX Design</td><td>Mana Digital</td><td>15 Mei 2026</td><td><button class="btn btn-ghost btn-sm">PDF</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

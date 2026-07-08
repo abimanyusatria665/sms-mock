@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Super Admin Dashboard — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="dashboard" data-role="super-admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Super Admin</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Super Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>System Overview</h1>
+          <p>Dygital Learn · Full system administration &amp; configuration</p>
+        </div>
+
+        <div class="admin-stat-grid">
+          <a href="super-admin-users.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">312</div><div class="admin-stat-label">Total Users</div>
+          </a>
+          <a href="super-admin-roles.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">4</div><div class="admin-stat-label">Roles</div>
+          </a>
+          <a href="super-admin-courses.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">34</div><div class="admin-stat-label">Active Courses</div>
+          </a>
+          <a href="super-admin-categories.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">8</div><div class="admin-stat-label">Categories</div>
+          </a>
+          <a href="super-admin-settings.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">99.9%</div><div class="admin-stat-label">Uptime</div>
+          </a>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Recent Activity</span><a href="super-admin-users.html" class="btn btn-ghost btn-sm">View all</a></div>
+            <table class="data-table">
+              <thead><tr><th>Action</th><th>Detail</th><th>Time</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Role updated</strong></td><td>Dewi Lestari → Admin</td><td>8 Jun 2026</td><td><span class="badge badge-success">Done</span></td></tr>
+                <tr><td><strong>New category</strong></td><td>Cloud Computing</td><td>7 Jun 2026</td><td><span class="badge badge-success">Done</span></td></tr>
+                <tr><td><strong>System backup</strong></td><td>Automated daily backup</td><td>7 Jun 03:00</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td><strong>User import</strong></td><td>24 users via CSV</td><td>6 Jun 2026</td><td><span class="badge badge-warning">Review</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">RBAC Overview</span><a href="super-admin-roles.html" class="btn btn-ghost btn-sm">Manage</a></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Super Admin</span><strong>1 user</strong></div>
+                <div class="report-metric-row"><span>Admin</span><strong>4 users</strong></div>
+                <div class="report-metric-row"><span>Instructor</span><strong>12 users</strong></div>
+                <div class="report-metric-row"><span>Student</span><strong>295 users</strong></div>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">System Health</span></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Platform uptime</span><strong style="color:var(--color-success)">99.9%</strong></div>
+                <div class="report-metric-row"><span>Active sessions</span><strong>142</strong></div>
+                <div class="report-metric-row"><span>Storage used</span><strong>68.4 GB / 100 GB</strong></div>
+                <div class="report-metric-row"><span>Last backup</span><strong>Today 03:00</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Quick Actions</span></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+                <a href="super-admin-settings.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">⚙️ System Settings</a>
+                <a href="super-admin-roles.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">🛡️ Manage Roles</a>
+                <a href="super-admin-categories.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">📂 Manage Categories</a>
+                <a href="super-admin-notifications.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">📧 Notification Config</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

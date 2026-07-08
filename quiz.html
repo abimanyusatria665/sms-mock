@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Module 3 Quiz — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .quiz-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-bg);
+    }
+
+    .quiz-topbar {
+      height: var(--topbar-height);
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .quiz-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .quiz-exit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+      border: none;
+      background: none;
+      font-family: var(--font-sans);
+    }
+
+    .quiz-exit:hover { background: var(--color-border-light); color: var(--color-text); }
+
+    .quiz-title-bar { font-size: 14px; font-weight: 600; }
+
+    .quiz-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: var(--color-warning-light);
+      color: #b45309;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-timer.warning { background: var(--color-danger-light); color: #b91c1c; animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .quiz-progress-top {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--color-border-light);
+    }
+
+    .quiz-progress-top-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), #818cf8);
+      transition: width 0.4s ease;
+    }
+
+    .quiz-topbar { position: relative; }
+
+    /* Main Quiz Area */
+    .quiz-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 32px;
+    }
+
+    .quiz-container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .question-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .question-text {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+
+    .question-hint {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* Answer Options */
+    .options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      min-height: 52px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--color-surface);
+    }
+
+    .option-item:hover { border-color: var(--color-primary); background: var(--color-primary-subtle); }
+    .option-item.selected { border-color: var(--color-primary); background: var(--color-primary-light); }
+
+    .option-marker {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .option-item.selected .option-marker {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: white;
+    }
+
+    .option-text { font-size: 15px; font-weight: 500; color: var(--color-text); line-height: 1.4; }
+
+    /* Checkbox style */
+    .option-item.checkbox-style .option-marker { border-radius: var(--radius-sm); }
+    .option-item.checkbox-style.selected .option-marker::after { content: '✓'; color: white; font-size: 14px; }
+
+    /* Text answer */
+    .text-answer {
+      width: 100%;
+      min-height: 140px;
+      padding: 16px 20px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--color-text);
+      resize: vertical;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .text-answer:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(91, 91, 214, 0.1);
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 8px;
+    }
+
+    /* Navigation */
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .quiz-nav-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-border);
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      padding: 0;
+    }
+
+    .nav-dot.answered { background: var(--color-primary); }
+    .nav-dot.current { background: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); transform: scale(1.2); }
+
+    .question-panel { display: none; animation: fadeIn 0.3s ease; }
+    .question-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Result Preview */
+    .result-panel {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-panel.active { display: block; }
+
+    .result-score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--color-success) 0deg 306deg, var(--color-border-light) 306deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .result-score-inner {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-score-value { font-size: 36px; font-weight: 700; color: var(--color-success); letter-spacing: -0.03em; }
+    .result-score-label { font-size: 12px; color: var(--color-text-muted); }
+
+    .result-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .result-desc { font-size: 15px; color: var(--color-text-secondary); margin-bottom: 32px; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .result-stat {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .result-stat-value { font-size: 22px; font-weight: 700; }
+    .result-stat-label { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .result-actions { display: flex; gap: 12px; justify-content: center; }
+
+    /* Quiz Intro */
+    .intro-panel {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .intro-panel.hidden { display: none; }
+
+    .intro-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: var(--color-warning-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .intro-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .intro-desc {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .intro-rules {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .intro-rules li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-border-light);
+      font-size: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    .intro-rules li strong { color: var(--color-text); }
+
+    .intro-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .intro-meta-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    .intro-meta-value { font-size: 18px; font-weight: 700; }
+    .intro-meta-label { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .quiz-timer.is-hidden { visibility: hidden; }
+
+    .quiz-footer-info {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border-light);
+    }
+  </style>
+</head>
+<body class="no-bottom-nav">
+  <div class="quiz-shell">
+    <header class="quiz-topbar">
+      <div class="quiz-topbar-left">
+        <button class="quiz-exit" onclick="window.location='quizzes.html'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Keluar
+        </button>
+        <span class="quiz-title-bar">Module 3 Quiz — React Hooks</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="quiz-timer is-hidden" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timerDisplay">14:58</span>
+        </div>
+        <span class="badge badge-neutral" id="questionBadge">Instruksi</span>
+      </div>
+      <div class="quiz-progress-top">
+        <div class="quiz-progress-top-fill" id="progressBar" style="width:0%"></div>
+      </div>
+    </header>
+
+    <main class="quiz-main">
+      <div class="quiz-container">
+        <!-- Quiz Intro -->
+        <div class="intro-panel" id="introPanel">
+          <div class="intro-icon">❓</div>
+          <h2 class="intro-title">Module 3 Quiz — React Hooks</h2>
+          <p class="intro-desc">Quiz ini menguji pemahaman Anda tentang useEffect, dependency array, cleanup function, dan Rules of Hooks. Baca instruksi di bawah sebelum memulai.</p>
+          <div class="intro-meta-grid">
+            <div class="intro-meta-item"><div class="intro-meta-value">8</div><div class="intro-meta-label">Pertanyaan</div></div>
+            <div class="intro-meta-item"><div class="intro-meta-value">15 min</div><div class="intro-meta-label">Waktu</div></div>
+            <div class="intro-meta-item"><div class="intro-meta-value">70%</div><div class="intro-meta-label">Passing Score</div></div>
+            <div class="intro-meta-item"><div class="intro-meta-value">1 / 2</div><div class="intro-meta-label">Percobaan</div></div>
+          </div>
+          <ul class="intro-rules">
+            <li>⏱ <span><strong>Timer dimulai</strong> saat Anda klik Mulai Quiz dan tidak dapat dijeda.</span></li>
+            <li>📝 <span>Anda dapat <strong>navigasi bolak-balik</strong> antar pertanyaan sebelum submit.</span></li>
+            <li>✅ <span>Soal pilihan ganda dan <strong>multiple select</strong> dinilai otomatis.</span></li>
+            <li>🔄 <span>Jika tidak lulus, Anda masih punya <strong>1 percobaan lagi</strong>.</span></li>
+          </ul>
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()">Mulai Quiz</button>
+        </div>
+
+        <!-- Question 1: Multiple Choice -->
+        <div class="question-panel" data-question="1">
+          <div class="question-counter">Pertanyaan 1 dari 8</div>
+          <h2 class="question-text">Apa fungsi utama dari React Hook <code style="font-family:var(--font-mono);color:var(--color-primary)">useEffect</code>?</h2>
+          <p class="question-hint">Pilih satu jawaban yang paling tepat.</p>
+          <ul class="options-list">
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">A</span>
+              <span class="option-text">Mengelola state lokal di dalam functional component</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">B</span>
+              <span class="option-text">Menjalankan side effects setelah render selesai</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">C</span>
+              <span class="option-text">Membuat referensi ke elemen DOM</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">D</span>
+              <span class="option-text">Mengoptimalkan performa re-render komponen</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 2: Multiple Choice -->
+        <div class="question-panel" data-question="2">
+          <div class="question-counter">Pertanyaan 2 dari 8</div>
+          <h2 class="question-text">Kapan useEffect dengan dependency array kosong <code style="font-family:var(--font-mono);color:var(--color-primary)">[]</code> akan dieksekusi?</h2>
+          <p class="question-hint">Pilih satu jawaban yang paling tepat.</p>
+          <ul class="options-list">
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">A</span>
+              <span class="option-text">Setiap kali komponen di-render ulang</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">B</span>
+              <span class="option-text">Hanya sekali saat komponen pertama kali di-mount</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">C</span>
+              <span class="option-text">Sebelum komponen di-render</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">D</span>
+              <span class="option-text">Saat komponen di-unmount saja</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 3: Checkbox -->
+        <div class="question-panel" data-question="3">
+          <div class="question-counter">Pertanyaan 3 dari 8</div>
+          <h2 class="question-text">Manakah yang termasuk side effect dalam React? <span class="badge badge-info" style="font-size:11px;vertical-align:middle">Pilih semua yang benar</span></h2>
+          <p class="question-hint">Anda dapat memilih lebih dari satu jawaban.</p>
+          <ul class="options-list">
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Fetching data dari REST API</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Menghitung nilai dari props (derived state)</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Menambahkan event listener ke window</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Mengatur document.title</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Memformat string untuk ditampilkan di UI</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 4: Multiple Choice -->
+        <div class="question-panel" data-question="4">
+          <div class="question-counter">Pertanyaan 4 dari 8</div>
+          <h2 class="question-text">Apa tujuan dari cleanup function yang di-return oleh useEffect?</h2>
+          <p class="question-hint">Pilih satu jawaban yang paling tepat.</p>
+          <ul class="options-list">
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">A</span>
+              <span class="option-text">Membersihkan state yang tidak terpakai</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">B</span>
+              <span class="option-text">Mencegah memory leak dan race condition</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">C</span>
+              <span class="option-text">Mereset semua state ke nilai awal</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">D</span>
+              <span class="option-text">Mempercepat proses re-render</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 5: Text -->
+        <div class="question-panel" data-question="5">
+          <div class="question-counter">Pertanyaan 5 dari 8</div>
+          <h2 class="question-text">Jelaskan secara singkat perbedaan antara <code style="font-family:var(--font-mono);color:var(--color-primary)">useEffect</code> dan event handler dalam konteks fetching data.</h2>
+          <p class="question-hint">Tulis jawaban Anda dalam 2–4 kalimat.</p>
+          <textarea class="text-answer" placeholder="Ketik jawaban Anda di sini..." oninput="updateCharCount(this)">useEffect digunakan untuk fetching data otomatis saat komponen mount atau dependency berubah, sedangkan event handler digunakan untuk fetching data sebagai respons terhadap aksi pengguna seperti klik tombol.</textarea>
+          <div class="char-count"><span id="charCount">178</span> / 500 karakter</div>
+        </div>
+
+        <!-- Question 6: Multiple Choice -->
+        <div class="question-panel" data-question="6">
+          <div class="question-counter">Pertanyaan 6 dari 8</div>
+          <h2 class="question-text">Apa yang terjadi jika useEffect dipanggil tanpa dependency array?</h2>
+          <p class="question-hint">Pilih satu jawaban yang paling tepat.</p>
+          <ul class="options-list">
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">A</span>
+              <span class="option-text">Effect hanya berjalan sekali saat mount</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">B</span>
+              <span class="option-text">Effect berjalan setelah setiap render</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">C</span>
+              <span class="option-text">React akan menampilkan error</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">D</span>
+              <span class="option-text">Effect tidak akan pernah berjalan</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 7: Checkbox -->
+        <div class="question-panel" data-question="7">
+          <div class="question-counter">Pertanyaan 7 dari 8</div>
+          <h2 class="question-text">Manakah aturan (Rules of Hooks) yang benar? <span class="badge badge-info" style="font-size:11px;vertical-align:middle">Pilih semua yang benar</span></h2>
+          <p class="question-hint">Anda dapat memilih lebih dari satu jawaban.</p>
+          <ul class="options-list">
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Hanya panggil Hooks di top level, bukan di dalam loop atau kondisi</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Hooks hanya boleh dipanggil dari React function components</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Hooks dapat dipanggil di dalam class components</span>
+            </li>
+            <li class="option-item checkbox-style" onclick="toggleCheckbox(this)">
+              <span class="option-marker"></span>
+              <span class="option-text">Custom Hooks harus diawali dengan kata "use"</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Question 8: Multiple Choice -->
+        <div class="question-panel" data-question="8">
+          <div class="question-counter">Pertanyaan 8 dari 8</div>
+          <h2 class="question-text">Dalam kode berikut, kapan effect akan berjalan ulang?</h2>
+          <pre style="background:#1a1a2e;color:#e2e8f0;padding:16px;border-radius:var(--radius-md);font-family:var(--font-mono);font-size:13px;margin-bottom:20px;overflow-x:auto">useEffect(() => {
+  fetchComments(postId);
+}, [postId]);</pre>
+          <p class="question-hint">Pilih satu jawaban yang paling tepat.</p>
+          <ul class="options-list">
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">A</span>
+              <span class="option-text">Hanya saat komponen pertama kali di-mount</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">B</span>
+              <span class="option-text">Saat mount dan setiap kali nilai postId berubah</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">C</span>
+              <span class="option-text">Setiap kali komponen di-render, terlepas dari perubahan postId</span>
+            </li>
+            <li class="option-item" onclick="selectOption(this)">
+              <span class="option-marker">D</span>
+              <span class="option-text">Tidak pernah, karena fetchComments bukan dependency</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Result Preview -->
+        <div class="result-panel" id="resultPanel">
+          <div class="result-score-circle">
+            <div class="result-score-inner">
+              <span class="result-score-value">85%</span>
+              <span class="result-score-label">Skor</span>
+            </div>
+          </div>
+          <h2 class="result-title">Kerja bagus, Ahmad! 🎉</h2>
+          <p class="result-desc">Anda menjawab 7 dari 8 pertanyaan dengan benar. Pemahaman Anda tentang React Hooks sudah solid — lanjutkan ke modul berikutnya!</p>
+          <div class="result-breakdown">
+            <div class="result-stat">
+              <div class="result-stat-value" style="color:var(--color-success)">7</div>
+              <div class="result-stat-label">Benar</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value" style="color:var(--color-danger)">1</div>
+              <div class="result-stat-label">Salah</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">11:42</div>
+              <div class="result-stat-label">Waktu</div>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-secondary" onclick="window.location='quiz-review.html'">Review Jawaban</button>
+            <button class="btn btn-primary" onclick="window.location='course-detail.html'">Lanjut ke Modul 4</button>
+          </div>
+        </div>
+
+        <div class="quiz-nav" id="quizNav" style="display:none">
+          <button class="btn btn-secondary" id="prevBtn" onclick="navigateQuestion(-1)" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            Sebelumnya
+          </button>
+          <div class="quiz-nav-dots" id="navDots"></div>
+          <button class="btn btn-primary" id="nextBtn" onclick="navigateQuestion(1)">
+            Selanjutnya
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="quiz-footer-info">
+      Dygital Learn · Module 3 Quiz · Passing score: 70% · Maksimal 2 percobaan · Percobaan 1 dari 2
+    </footer>
+  </div>
+
+  <script>
+    let currentQ = 1;
+    const totalQ = 8;
+    let timeLeft = 898;
+    let quizStarted = false;
+    let timerInterval = null;
+
+    function startQuiz() {
+      quizStarted = true;
+      document.getElementById('introPanel').classList.add('hidden');
+      document.getElementById('quizNav').style.display = '';
+      document.getElementById('timer').classList.remove('is-hidden');
+      goToQuestion(1);
+      if (!timerInterval) {
+        timerInterval = setInterval(function() {
+          if (timeLeft <= 0) return;
+          timeLeft--;
+          var m = Math.floor(timeLeft / 60);
+          var s = timeLeft % 60;
+          document.getElementById('timerDisplay').textContent = m + ':' + s.toString().padStart(2, '0');
+          if (timeLeft < 120) document.getElementById('timer').classList.add('warning');
+        }, 1000);
+      }
+    }
+
+    const dotsContainer = document.getElementById('navDots');
+    for (let i = 1; i <= totalQ; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'nav-dot' + (i === 1 ? ' current' : '');
+      dot.onclick = () => goToQuestion(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function selectOption(el) {
+      el.closest('.options-list').querySelectorAll('.option-item').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      markAnswered(currentQ);
+    }
+
+    function toggleCheckbox(el) {
+      el.classList.toggle('selected');
+      markAnswered(currentQ);
+    }
+
+    function markAnswered(q) {
+      const dots = dotsContainer.children;
+      if (dots[q - 1]) dots[q - 1].classList.add('answered');
+    }
+
+    function goToQuestion(n) {
+      currentQ = n;
+      updateUI();
+    }
+
+    function navigateQuestion(dir) {
+      if (dir === 1 && currentQ === totalQ) {
+        showResults();
+        return;
+      }
+      currentQ = Math.max(1, Math.min(totalQ, currentQ + dir));
+      updateUI();
+    }
+
+    function updateUI() {
+      document.querySelectorAll('.question-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.querySelector(`[data-question="${currentQ}"]`);
+      if (panel) panel.classList.add('active');
+
+      document.getElementById('questionBadge').textContent = `${currentQ} / ${totalQ}`;
+      document.getElementById('progressBar').style.width = `${(currentQ / totalQ) * 100}%`;
+      document.getElementById('prevBtn').disabled = currentQ === 1;
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentQ === totalQ) {
+        nextBtn.innerHTML = 'Submit Quiz <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+        nextBtn.className = 'btn btn-success';
+      } else {
+        nextBtn.innerHTML = 'Selanjutnya <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+        nextBtn.className = 'btn btn-primary';
+      }
+
+      Array.from(dotsContainer.children).forEach((dot, i) => {
+        dot.classList.toggle('current', i + 1 === currentQ);
+      });
+    }
+
+    function showResults() {
+      document.getElementById('introPanel').classList.add('hidden');
+      document.querySelectorAll('.question-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('resultPanel').classList.add('active');
+      document.getElementById('quizNav').style.display = 'none';
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('questionBadge').textContent = 'Selesai';
+      document.getElementById('timer').classList.add('is-hidden');
+    }
+
+    function updateCharCount(el) {
+      document.getElementById('charCount').textContent = el.value.length;
+    }
+  </script>
+</body>
+</html>

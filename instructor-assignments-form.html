@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Create Assignment — Instructor — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="assignment" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="instructor-dashboard.html">Instructor</a> / <a href="instructor-assignments.html">Assignment</a> / <span class="current">Create</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-info">Instructor</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Create Assignment</h1>
+          <p>React &amp; Modern Frontend</p>
+        </div>
+
+        <div class="card" style="max-width:720px">
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Assignment Title</label>
+              <input type="text" class="input" placeholder="e.g. Build a Todo App with React Hooks">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Module</label>
+              <select class="select">
+                <option>Module 1: React Fundamentals</option>
+                <option selected>Module 2: Hooks</option>
+                <option>Module 3: Advanced Patterns</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Instructions</label>
+              <textarea class="textarea" style="min-height:120px" placeholder="Deskripsi tugas, requirements, dan kriteria penilaian...">Buat aplikasi Todo menggunakan React Hooks (useState, useEffect). Aplikasi harus bisa menambah, menghapus, dan menandai todo sebagai selesai.</textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label class="form-label">Due Date</label>
+                <input type="date" class="input" value="2026-06-10">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max Score</label>
+                <input type="number" class="input" value="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Late Submission</label>
+                <select class="select"><option>Not allowed</option><option>Allowed (-10%)</option><option>Allowed (no penalty)</option></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Allowed File Types</label>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <label class="form-checkbox"><input type="checkbox" checked> .zip</label>
+                <label class="form-checkbox"><input type="checkbox" checked> .pdf</label>
+                <label class="form-checkbox"><input type="checkbox"> .doc</label>
+                <label class="form-checkbox"><input type="checkbox" checked> GitHub URL</label>
+              </div>
+            </div>
+            <div class="admin-form-actions">
+              <button class="btn btn-primary">Create Assignment</button>
+              <a href="instructor-assignments.html" class="btn btn-secondary">Cancel</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

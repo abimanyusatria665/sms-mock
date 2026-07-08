@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Notifications — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="notifications"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Notifications</span></div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost btn-sm">Mark all as read</button>
+        </div>
+      </header>
+      <div class="page-content" style="max-width:720px">
+        <div class="page-header">
+          <h1>Notifications</h1>
+          <p>3 unread notifications</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active">All</button>
+          <button class="tab">Academic</button>
+          <button class="tab">Social</button>
+          <button class="tab">System</button>
+        </div>
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <a href="assignment.html" class="list-item" style="padding:16px 22px;text-decoration:none;color:inherit;background:var(--color-primary-subtle)">
+              <div class="list-item-icon" style="background:var(--color-warning-light)">📝</div>
+              <div class="list-item-content">
+                <div class="list-item-title">Assignment deadline approaching</div>
+                <div class="list-item-desc">Build a Todo App — due in 2 days (9 Jun 2026)</div>
+              </div>
+              <span class="list-item-meta">2 jam lalu</span>
+            </a>
+            <a href="grades.html" class="list-item" style="padding:16px 22px;text-decoration:none;color:inherit;background:var(--color-primary-subtle)">
+              <div class="list-item-icon" style="background:var(--color-success-light)">📊</div>
+              <div class="list-item-content">
+                <div class="list-item-title">Grade posted: Counter App Assignment</div>
+                <div class="list-item-desc">You received A- (92/100) from Budi Santoso</div>
+              </div>
+              <span class="list-item-meta">5 jam lalu</span>
+            </a>
+            <a href="forum-topic.html" class="list-item" style="padding:16px 22px;text-decoration:none;color:inherit;background:var(--color-primary-subtle)">
+              <div class="list-item-icon" style="background:var(--color-info-light)">💬</div>
+              <div class="list-item-content">
+                <div class="list-item-title">New reply in forum thread</div>
+                <div class="list-item-desc">Rina replied to "useEffect best practices"</div>
+              </div>
+              <span class="list-item-meta">Kemarin</span>
+            </a>
+            <div class="list-item" style="padding:16px 22px">
+              <div class="list-item-icon" style="background:var(--color-primary-light)">🎥</div>
+              <div class="list-item-content">
+                <div class="list-item-title">Live session reminder</div>
+                <div class="list-item-desc">React Hooks Q&amp;A starts in 1 hour (14:00 WIB)</div>
+              </div>
+              <span class="list-item-meta">Kemarin</span>
+            </div>
+            <div class="list-item" style="padding:16px 22px">
+              <div class="list-item-icon" style="background:var(--color-success-light)">🏅</div>
+              <div class="list-item-content">
+                <div class="list-item-title">Achievement unlocked: 14-Day Streak</div>
+                <div class="list-item-desc">You've been learning for 14 consecutive days!</div>
+              </div>
+              <span class="list-item-meta">2 Jun</span>
+            </div>
+            <div class="list-item" style="padding:16px 22px">
+              <div class="list-item-icon" style="background:var(--color-border-light)">📢</div>
+              <div class="list-item-content">
+                <div class="list-item-title">System maintenance scheduled</div>
+                <div class="list-item-desc">Platform maintenance on 12 Jun, 02:00–04:00 WIB</div>
+              </div>
+              <span class="list-item-meta">1 Jun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

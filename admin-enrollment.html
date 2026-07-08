@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Enrollment — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="enrollment" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Enrollment</span></div>
+        <div class="topbar-right"><span class="badge badge-danger">Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header admin-page-header">
+          <div>
+            <h1>Enrollment Management</h1>
+            <p>Manual enrollment, self enrollment, dan status pendaftaran</p>
+          </div>
+          <a href="admin-enrollment-form.html" class="btn btn-primary btn-sm">+ Manual Enrollment</a>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">1,248</div><div class="admin-stat-label">Total Enrollment</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">1,102</div><div class="admin-stat-label">Active</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">86</div><div class="admin-stat-label">Pending</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">60</div><div class="admin-stat-label">Completed</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <div class="admin-toolbar">
+            <form class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" placeholder="Cari student atau course...">
+            </form>
+            <select class="select" style="width:auto">
+              <option>Semua Status</option>
+              <option>Active</option>
+              <option>Pending</option>
+              <option>Completed</option>
+              <option>Cancelled</option>
+            </select>
+            <select class="select" style="width:auto">
+              <option>Semua Tipe</option>
+              <option>Manual</option>
+              <option>Self Enrollment</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Tipe</th>
+                <th>Tanggal</th>
+                <th>Progress</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">SD</div><strong>Sinta Dewi</strong></div></td>
+                <td>React &amp; Modern Frontend</td>
+                <td><span class="badge badge-neutral">Self</span></td>
+                <td>6 Jun 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:34%"></div></div><span>34%</span></div></td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">FN</div><strong>Fajar Nugroho</strong></div></td>
+                <td>TypeScript Mastery</td>
+                <td><span class="badge badge-info">Manual</span></td>
+                <td>5 Jun 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:12%"></div></div><span>12%</span></div></td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">MS</div><strong>Maya Sari</strong></div></td>
+                <td>DevOps &amp; Deployment</td>
+                <td><span class="badge badge-neutral">Self</span></td>
+                <td>4 Jun 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:0%"></div></div><span>0%</span></div></td>
+                <td><span class="badge badge-warning">Pending</span></td>
+                <td><button class="btn btn-primary btn-sm">Approve</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">KT</div><strong>Kevin Tan</strong></div></td>
+                <td>GraphQL APIs</td>
+                <td><span class="badge badge-info">Manual</span></td>
+                <td>3 Jun 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:78%"></div></div><span>78%</span></div></td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">AR</div><strong>Ahmad Rizki</strong></div></td>
+                <td>React &amp; Modern Frontend</td>
+                <td><span class="badge badge-info">Manual</span></td>
+                <td>1 Mar 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:100%"></div></div><span>100%</span></div></td>
+                <td><span class="badge badge-info">Completed</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail</button></td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">AR</div><strong>Ahmad Rizki</strong></div></td>
+                <td>TypeScript Mastery</td>
+                <td><span class="badge badge-neutral">Self</span></td>
+                <td>15 Apr 2026</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:24%"></div></div><span>24%</span></div></td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td><button class="btn btn-ghost btn-sm">Detail</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pagination">
+            <span>Showing 1–6 of 1,248 enrollments</span>
+            <div class="pagination-btns">
+              <button class="btn btn-secondary btn-sm" disabled>Previous</button>
+              <button class="btn btn-secondary btn-sm">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Course Report — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-reports.html">Reports</a> / <span class="current">Course</span>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-page-actions">
+            <button class="btn btn-secondary btn-sm">Export Excel</button>
+            <button class="btn btn-secondary btn-sm">Export PDF</button>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Course Report</h1>
+          <p>Statistik enrollment, completion, dan performa per course</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">34</div><div class="admin-stat-label">Total Courses</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">1,248</div><div class="admin-stat-label">Total Enrollments</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">58%</div><div class="admin-stat-label">Avg Completion</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">4.7</div><div class="admin-stat-label">Avg Rating</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <div class="admin-toolbar">
+            <select class="select" style="width:auto"><option>Semua Kategori</option><option>Web Development</option><option>DevOps</option></select>
+            <select class="select" style="width:auto"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Course</th><th>Instructor</th><th>Enrolled</th><th>Active</th><th>Completed</th><th>Completion</th><th>Avg Score</th><th>Rating</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>React &amp; Modern Frontend</strong></td>
+                <td>Budi Santoso</td><td>84</td><td>32</td><td>52</td>
+                <td><span class="badge badge-success">62%</span></td><td>81%</td><td>4.9</td>
+              </tr>
+              <tr>
+                <td><strong>TypeScript Mastery</strong></td>
+                <td>Rizky Pratama</td><td>62</td><td>24</td><td>38</td>
+                <td><span class="badge badge-success">61%</span></td><td>79%</td><td>4.8</td>
+              </tr>
+              <tr>
+                <td><strong>DevOps &amp; Deployment</strong></td>
+                <td>Eko Prasetyo</td><td>41</td><td>23</td><td>18</td>
+                <td><span class="badge badge-warning">44%</span></td><td>74%</td><td>4.6</td>
+              </tr>
+              <tr>
+                <td><strong>UI/UX Design Fundamentals</strong></td>
+                <td>Maya Putri</td><td>56</td><td>18</td><td>38</td>
+                <td><span class="badge badge-success">68%</span></td><td>85%</td><td>4.8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

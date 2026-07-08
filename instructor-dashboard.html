@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Instructor Dashboard — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="dashboard" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Instructor Dashboard</span></div>
+        <div class="topbar-right"><span class="badge badge-info">Instructor</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Selamat datang, Budi 👋</h1>
+          <p>Kelola course, evaluasi siswa, dan pantau progres pembelajaran</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <a href="instructor-courses.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">5</div><div class="admin-stat-label">Total Course</div>
+          </a>
+          <a href="instructor-progress.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">186</div><div class="admin-stat-label">Total Student</div>
+          </a>
+          <a href="instructor-grading.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">12</div><div class="admin-stat-label">Pending Grading</div>
+          </a>
+          <a href="instructor-quiz.html" class="admin-stat" style="text-decoration:none;color:inherit">
+            <div class="admin-stat-value">78%</div><div class="admin-stat-label">Avg Quiz Score</div>
+          </a>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Pending Grading</span><a href="instructor-grading.html" class="btn btn-ghost btn-sm">View all</a></div>
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Assignment</th><th>Course</th><th>Submitted</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ahmad Rizki</strong></td><td>Build a Todo App</td><td>React &amp; Modern Frontend</td><td>7 Jun 2026</td>
+                  <td><a href="instructor-grading.html" class="btn btn-primary btn-sm">Grade</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Sinta Dewi</strong></td><td>Hooks Exercise</td><td>React &amp; Modern Frontend</td><td>6 Jun 2026</td>
+                  <td><a href="instructor-grading.html" class="btn btn-primary btn-sm">Grade</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Fajar Nugroho</strong></td><td>Context API Task</td><td>React &amp; Modern Frontend</td><td>5 Jun 2026</td>
+                  <td><a href="instructor-grading.html" class="btn btn-primary btn-sm">Grade</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Quiz Summary</span><a href="instructor-quiz.html" class="btn btn-ghost btn-sm">Manage</a></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Module 3 Quiz — React Hooks</span><strong>42 attempts</strong></div>
+                <div class="report-metric-row"><span>Passing rate</span><strong style="color:var(--color-success)">81%</strong></div>
+                <div class="report-metric-row"><span>Avg score</span><strong>78%</strong></div>
+                <div class="report-metric-row"><span>Active quizzes</span><strong>3</strong></div>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Quick Actions</span></div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+                <a href="instructor-content-lesson.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">+ Create Lesson</a>
+                <a href="instructor-quiz-form.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">+ Create Quiz</a>
+                <a href="instructor-assignments-form.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">+ Create Assignment</a>
+                <a href="instructor-grading.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start">📝 Grade Submissions</a>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">My Courses</span><a href="instructor-courses.html" class="btn btn-ghost btn-sm">All</a></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>React &amp; Modern Frontend</span><strong>84 students</strong></div>
+                <div class="report-metric-row"><span>Advanced React Patterns</span><strong>42 students</strong></div>
+                <div class="report-metric-row"><span>React Performance</span><strong>28 students</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

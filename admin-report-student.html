@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Student Report — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-reports.html">Reports</a> / <span class="current">Student</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm">Export Excel</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Student Report</h1>
+          <p>Aktivitas belajar dan performa per student</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">248</div><div class="admin-stat-label">Total Students</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">186</div><div class="admin-stat-label">Active Learners</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">3.2</div><div class="admin-stat-label">Avg Courses/Student</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">72%</div><div class="admin-stat-label">Avg Progress</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;padding:16px">
+          <form class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" placeholder="Cari student...">
+          </form>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Student</th><th>Enrolled</th><th>Completed</th><th>Avg Progress</th><th>Quiz Avg</th><th>Last Active</th><th>Certificates</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">AR</div><strong>Ahmad Rizki</strong></div></td>
+                <td>3</td><td>1</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:64%"></div></div><span>64%</span></div></td>
+                <td>82%</td><td>8 Jul 2026</td><td>1</td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">SD</div><strong>Sinta Dewi</strong></div></td>
+                <td>4</td><td>2</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:78%"></div></div><span>78%</span></div></td>
+                <td>88%</td><td>7 Jul 2026</td><td>2</td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">FN</div><strong>Fajar Nugroho</strong></div></td>
+                <td>2</td><td>0</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:35%"></div></div><span>35%</span></div></td>
+                <td>71%</td><td>6 Jul 2026</td><td>0</td>
+              </tr>
+              <tr>
+                <td><div class="table-user-cell"><div class="avatar">KT</div><strong>Kevin Tan</strong></div></td>
+                <td>5</td><td>3</td>
+                <td><div class="progress-inline"><div class="progress-inline-bar"><div class="progress-inline-fill" style="width:91%"></div></div><span>91%</span></div></td>
+                <td>94%</td><td>8 Jul 2026</td><td>3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

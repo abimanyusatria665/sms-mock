@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Reports — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Reports</span></div>
+        <div class="topbar-right">
+          <div class="admin-page-actions">
+            <button class="btn btn-secondary btn-sm">Export Excel</button>
+            <button class="btn btn-secondary btn-sm">Export PDF</button>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Reports</h1>
+          <p>Laporan course, student, completion, quiz, dan assignment</p>
+        </div>
+
+        <div class="page-grid-3" style="margin-bottom:24px">
+          <a href="admin-report-course.html" class="card report-link-card">
+            <div class="card-title">📊 Course Report</div>
+            <p class="text-sm text-muted" style="margin-bottom:12px">Statistik per course — enrollment, completion, rating</p>
+            <span class="text-sm" style="font-weight:600;color:var(--color-primary)">View Report →</span>
+          </a>
+          <a href="admin-report-student.html" class="card report-link-card">
+            <div class="card-title">👥 Student Report</div>
+            <p class="text-sm text-muted" style="margin-bottom:12px">Aktivitas belajar dan performa per student</p>
+            <span class="text-sm" style="font-weight:600;color:var(--color-primary)">View Report →</span>
+          </a>
+          <a href="admin-report-completion.html" class="card report-link-card">
+            <div class="card-title">✅ Completion Report</div>
+            <p class="text-sm text-muted" style="margin-bottom:12px">Tingkat penyelesaian course secara keseluruhan</p>
+            <span class="text-sm" style="font-weight:600;color:var(--color-primary)">View Report →</span>
+          </a>
+          <a href="admin-report-quiz.html" class="card report-link-card">
+            <div class="card-title">❓ Quiz Report</div>
+            <p class="text-sm text-muted" style="margin-bottom:12px">Attempt, skor, dan passing rate quiz</p>
+            <span class="text-sm" style="font-weight:600;color:var(--color-primary)">View Report →</span>
+          </a>
+          <a href="admin-report-assignment.html" class="card report-link-card">
+            <div class="card-title">📝 Assignment Report</div>
+            <p class="text-sm text-muted" style="margin-bottom:12px">Status submission dan penilaian assignment</p>
+            <span class="text-sm" style="font-weight:600;color:var(--color-primary)">View Report →</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Completion Overview</span><a href="admin-report-completion.html" class="btn btn-ghost btn-sm">Full report</a></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Enrolled</th>
+                <th>Completed</th>
+                <th>Completion Rate</th>
+                <th>Avg Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>React &amp; Modern Frontend</strong></td>
+                <td>84</td><td>52</td>
+                <td><span class="badge badge-success">62%</span></td><td>81%</td>
+              </tr>
+              <tr>
+                <td><strong>TypeScript Mastery</strong></td>
+                <td>62</td><td>38</td>
+                <td><span class="badge badge-success">61%</span></td><td>79%</td>
+              </tr>
+              <tr>
+                <td><strong>DevOps &amp; Deployment</strong></td>
+                <td>41</td><td>18</td>
+                <td><span class="badge badge-warning">44%</span></td><td>74%</td>
+              </tr>
+              <tr>
+                <td><strong>GraphQL APIs</strong></td>
+                <td>28</td><td>12</td>
+                <td><span class="badge badge-warning">43%</span></td><td>76%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

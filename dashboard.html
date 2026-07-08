@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dashboard — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="dashboard" data-role="student"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-breadcrumb"><span class="current">Dashboard</span></div>
+        </div>
+        <div class="topbar-right">
+          <form action="search.html" class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" name="q" placeholder="Cari kursus, materi...">
+          </form>
+          <a href="notifications.html" class="topbar-icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-badge">3</span>
+          </a>
+          <a href="messages.html" class="topbar-icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content dash-page">
+        <div class="page-header dash-welcome">
+          <h1><span class="mobile-only">Hai, </span><span class="desktop-only">Selamat datang, </span>Ahmad 👋</h1>
+          <p class="dash-welcome-meta desktop-only">Senin, 7 Juni 2026 · Anda punya 2 tugas jatuh tempo minggu ini</p>
+          <p class="dash-welcome-date mobile-only">Senin, 7 Juni 2026</p>
+          <p class="dash-welcome-hint mobile-only">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            2 tugas jatuh tempo minggu ini
+          </p>
+        </div>
+
+        <div class="dash-streak-card mobile-only mobile-flex">
+          <div class="dash-streak-info">
+            <span class="dash-streak-label">Learning Streak</span>
+            <span class="dash-streak-value">14 <small>hari</small></span>
+            <span class="dash-streak-trend">+3 dari minggu lalu</span>
+          </div>
+          <span class="dash-streak-emoji" aria-hidden="true">🔥</span>
+        </div>
+
+        <div class="widget-grid dash-stats">
+          <div class="widget-stat dash-stat">
+            <div class="dash-stat-icon">📚</div>
+            <div class="widget-stat-value">3</div>
+            <div class="widget-stat-label">Courses Aktif</div>
+          </div>
+          <div class="widget-stat dash-stat">
+            <div class="dash-stat-icon">✅</div>
+            <div class="widget-stat-value">47</div>
+            <div class="widget-stat-label">Lessons Selesai</div>
+          </div>
+          <div class="widget-stat dash-stat">
+            <div class="dash-stat-icon">🎓</div>
+            <div class="widget-stat-value">3.72</div>
+            <div class="widget-stat-label">GPA</div>
+          </div>
+          <div class="widget-stat dash-stat desktop-only">
+            <div class="widget-stat-label">Learning Streak</div>
+            <div class="widget-stat-value">14<span style="font-size:16px">🔥</span></div>
+          </div>
+          <div class="widget-stat dash-stat mobile-only">
+            <div class="dash-stat-icon">⏳</div>
+            <div class="widget-stat-value">4</div>
+            <div class="widget-stat-label">Tasks Pending</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-main-col">
+            <!-- Mobile: single course carousel -->
+            <section class="dash-section mobile-only">
+              <div class="dash-section-head">
+                <h2 class="dash-section-title">Lanjutkan Belajar</h2>
+                <a href="my-courses.html" class="text-sm">Lihat semua</a>
+              </div>
+              <div class="dash-continue-card" id="dash-continue-card">
+                <div class="dash-continue-top">
+                  <div class="dash-continue-icon" id="dash-continue-icon">⚛️</div>
+                  <div class="dash-continue-meta">
+                    <div class="dash-continue-title" id="dash-continue-title">Understanding useEffect and Side Effects</div>
+                    <div class="dash-continue-sub" id="dash-continue-sub">React Hooks · Modul 3.4</div>
+                  </div>
+                </div>
+                <div class="dash-continue-progress">
+                  <div class="dash-continue-progress-labels">
+                    <span>Progress</span>
+                    <span id="dash-continue-pct">62%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-bar-fill" id="dash-continue-bar" style="width:62%"></div></div>
+                </div>
+                <a href="lesson.html" class="btn btn-primary" id="dash-continue-btn">Continue</a>
+              </div>
+              <div class="dash-continue-dots" id="dash-continue-dots" role="tablist" aria-label="Pilih kursus">
+                <button type="button" class="dash-dot active" data-index="0" aria-label="Kursus 1" aria-selected="true"></button>
+                <button type="button" class="dash-dot" data-index="1" aria-label="Kursus 2" aria-selected="false"></button>
+                <button type="button" class="dash-dot" data-index="2" aria-label="Kursus 3" aria-selected="false"></button>
+              </div>
+            </section>
+
+            <!-- Desktop: continue learning list -->
+            <div class="card desktop-only" style="margin-bottom:20px">
+              <div class="card-header">
+                <span class="card-title">Continue Learning</span>
+                <a href="my-courses.html" class="text-sm">Lihat semua →</a>
+              </div>
+              <div class="card-body" style="padding:8px 22px">
+                <a href="lesson.html" class="list-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-primary-light)">⚛️</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Understanding useEffect and Side Effects</div>
+                    <div class="list-item-desc">React Hooks &amp; State Management · Module 3.4</div>
+                    <div class="progress-bar" style="margin-top:8px"><div class="progress-bar-fill" style="width:62%"></div></div>
+                  </div>
+                  <span class="badge badge-primary">62%</span>
+                </a>
+                <a href="course-detail.html" class="list-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-accent-light)">🟢</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Building REST APIs with Express</div>
+                    <div class="list-item-desc">Node.js &amp; Backend APIs · Module 2.1</div>
+                    <div class="progress-bar" style="margin-top:8px"><div class="progress-bar-fill" style="width:35%"></div></div>
+                  </div>
+                  <span class="badge badge-neutral">35%</span>
+                </a>
+                <a href="course-detail.html" class="list-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-warning-light)">🐳</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Docker Fundamentals</div>
+                    <div class="list-item-desc">DevOps &amp; Deployment · Module 1.2</div>
+                    <div class="progress-bar" style="margin-top:8px"><div class="progress-bar-fill" style="width:12%"></div></div>
+                  </div>
+                  <span class="badge badge-neutral">12%</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card dash-deadlines-card">
+              <div class="card-header">
+                <span class="card-title dash-deadlines-title">Upcoming Deadlines</span>
+                <a href="assignment.html" class="text-sm mobile-only">Lihat semua</a>
+              </div>
+              <div class="card-body dash-task-list" style="padding:8px 22px">
+                <a href="assignment.html" class="list-item dash-task-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-danger-light)">📝</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Build a Todo App with React Hooks</div>
+                    <div class="list-item-desc">Assignment #4 · Full-Stack Web Dev</div>
+                  </div>
+                  <span class="badge badge-warning">2 hari lagi</span>
+                  <svg class="dash-chevron mobile-only" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="quizzes.html" class="list-item dash-task-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-warning-light)">❓</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Module 3 Quiz — React Hooks</div>
+                    <div class="list-item-desc">Quiz · Due 10 Jun 2026</div>
+                  </div>
+                  <span class="badge badge-warning">3 hari lagi</span>
+                  <svg class="dash-chevron mobile-only" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="forum.html" class="list-item dash-task-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-info-light)">💬</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Forum Discussion: useEffect best practices</div>
+                    <div class="list-item-desc">Min. 2 replies required</div>
+                  </div>
+                  <span class="badge badge-info">5 hari lagi</span>
+                  <svg class="dash-chevron mobile-only" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-side-col">
+            <div class="card desktop-only" style="margin-bottom:20px">
+              <div class="card-header"><span class="card-title">Today's Schedule</span><a href="calendar.html" class="text-sm">Calendar</a></div>
+              <div class="card-body">
+                <div class="list-item" style="padding:10px 0">
+                  <div class="list-item-content">
+                    <div class="list-item-title" style="font-size:13px">Live Q&amp;A: React Hooks</div>
+                    <div class="list-item-desc">14:00 – 15:00 WIB · Budi Santoso</div>
+                  </div>
+                </div>
+                <div class="list-item" style="padding:10px 0">
+                  <div class="list-item-content">
+                    <div class="list-item-title" style="font-size:13px">Study Group: Node.js APIs</div>
+                    <div class="list-item-desc">19:00 – 20:30 WIB · 8 peserta</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card dash-activity-card">
+              <div class="card-header"><span class="card-title">Recent Activity</span></div>
+              <div class="card-body dash-activity-body">
+                <div class="dash-activity-item">
+                  <div class="dash-activity-icon success">✓</div>
+                  <div class="dash-activity-text">
+                    <span>Selesai <strong>useState Deep Dive</strong></span>
+                    <time>2 jam lalu</time>
+                  </div>
+                </div>
+                <div class="dash-activity-item">
+                  <div class="dash-activity-icon primary">%</div>
+                  <div class="dash-activity-text">
+                    <span>Quiz Module 3 — <strong>85%</strong></span>
+                    <time>Kemarin</time>
+                  </div>
+                </div>
+                <div class="dash-activity-item">
+                  <div class="dash-activity-icon info">💬</div>
+                  <div class="dash-activity-text">
+                    <span>Balas di <strong>Forum #42</strong></span>
+                    <time>Kemarin</time>
+                  </div>
+                </div>
+                <div class="dash-activity-item desktop-only">
+                  <div class="dash-activity-icon warning">🏅</div>
+                  <div class="dash-activity-text">
+                    <span>Badge <strong>14-Day Streak</strong></span>
+                    <time>2 Jun</time>
+                  </div>
+                </div>
+                <div class="dash-activity-item mobile-only">
+                  <div class="dash-activity-icon warning">🏅</div>
+                  <div class="dash-activity-text">
+                    <span>Badge <strong>14-Day Streak</strong></span>
+                    <time>2 Jun 2026</time>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card desktop-only">
+              <div class="card-header"><span class="card-title">Quick Links</span></div>
+              <div class="card-body" style="display:flex;flex-wrap:wrap;gap:8px">
+                <a href="courses.html" class="btn btn-secondary btn-sm">Browse Courses</a>
+                <a href="grades.html" class="btn btn-secondary btn-sm">View Grades</a>
+                <a href="certificates.html" class="btn btn-secondary btn-sm">Certificates</a>
+                <a href="help.html" class="btn btn-secondary btn-sm">Get Help</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calendar — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="calendar"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Calendar</span></div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm">← Mei</button>
+          <span style="font-weight:600;font-size:14px">Juni 2026</span>
+          <button class="btn btn-secondary btn-sm">Jul →</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Calendar</h1>
+          <p>Jadwal kelas, deadline, dan event belajar Anda</p>
+        </div>
+        <div class="page-grid-2">
+          <div class="card">
+            <div class="card-body">
+              <div class="cal-grid" style="margin-bottom:8px">
+                <div class="cal-day-header">Min</div><div class="cal-day-header">Sen</div><div class="cal-day-header">Sel</div><div class="cal-day-header">Rab</div><div class="cal-day-header">Kam</div><div class="cal-day-header">Jum</div><div class="cal-day-header">Sab</div>
+                <div class="cal-day other-month">31</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div>
+                <div class="cal-day today">7</div><div class="cal-day has-event">8</div><div class="cal-day has-event">9</div><div class="cal-day has-event">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
+                <div class="cal-day">14</div><div class="cal-day has-event">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
+                <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div>
+                <div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day other-month">1</div><div class="cal-day other-month">2</div><div class="cal-day other-month">3</div><div class="cal-day other-month">4</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Hari Ini — 7 Juni</span></div>
+              <div class="card-body" style="padding:8px 22px">
+                <div class="list-item">
+                  <div class="list-item-icon" style="background:var(--color-primary-light)">🎥</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Live Q&amp;A: React Hooks</div>
+                    <div class="list-item-desc">14:00 – 15:00 WIB · Zoom</div>
+                  </div>
+                </div>
+                <div class="list-item">
+                  <div class="list-item-icon" style="background:var(--color-accent-light)">👥</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Study Group: Node.js APIs</div>
+                    <div class="list-item-desc">19:00 – 20:30 WIB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Upcoming</span></div>
+              <div class="card-body" style="padding:8px 22px">
+                <a href="assignment.html" class="list-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-danger-light)">📝</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Assignment Due: Todo App</div>
+                    <div class="list-item-desc">9 Jun 2026 · 23:59</div>
+                  </div>
+                </a>
+                <a href="quizzes.html" class="list-item" style="text-decoration:none;color:inherit">
+                  <div class="list-item-icon" style="background:var(--color-warning-light)">❓</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Quiz: Module 3 React Hooks</div>
+                    <div class="list-item-desc">10 Jun 2026 · 23:59</div>
+                  </div>
+                </a>
+                <div class="list-item">
+                  <div class="list-item-icon" style="background:var(--color-info-light)">📢</div>
+                  <div class="list-item-content">
+                    <div class="list-item-title">Cohort Town Hall</div>
+                    <div class="list-item-desc">15 Jun 2026 · 10:00 WIB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

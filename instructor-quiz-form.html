@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quiz Builder — Instructor — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="quiz" data-role="instructor"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="instructor-dashboard.html">Instructor</a> / <a href="instructor-quiz.html">Quiz</a> / <span class="current">Builder</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-info">Instructor</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Quiz Builder</h1>
+          <p>Module 3 — React Hooks Quiz</p>
+        </div>
+
+        <div class="admin-form-grid">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><span class="card-title">Quiz Settings</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">Quiz Title</label>
+                  <input type="text" class="input" value="Module 3 — React Hooks">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <div class="form-group">
+                    <label class="form-label">Passing Grade (%)</label>
+                    <input type="number" class="input" value="70">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Timer (minutes)</label>
+                    <input type="number" class="input" value="30">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Attempt Limit</label>
+                    <input type="number" class="input" value="3">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="select"><option selected>Active</option><option>Draft</option></select>
+                  </div>
+                </div>
+                <label class="form-checkbox" style="margin-right:16px"><input type="checkbox" checked> Randomize questions</label>
+                <label class="form-checkbox"><input type="checkbox" checked> Auto grading</label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Questions (10)</span>
+                <a href="instructor-quiz-question.html" class="btn btn-secondary btn-sm">+ Add Questions</a>
+              </div>
+              <div class="card-body">
+                <div class="quiz-question-card">
+                  <div class="quiz-question-header">
+                    <strong>Q1 — Multiple Choice</strong>
+                    <div><span class="badge badge-neutral">2 pts</span> <a href="instructor-quiz-question.html" class="btn btn-ghost btn-sm">Edit</a></div>
+                  </div>
+                  <p class="text-sm" style="margin-bottom:12px">Apa fungsi utama useEffect hook?</p>
+                  <div class="quiz-option"><input type="radio" checked disabled> Menangani side effects dalam functional component</div>
+                  <div class="quiz-option"><input type="radio" disabled> Mengganti useState</div>
+                  <div class="quiz-option"><input type="radio" disabled> Membuat class component</div>
+                </div>
+                <div class="quiz-question-card">
+                  <div class="quiz-question-header">
+                    <strong>Q2 — True / False</strong>
+                    <div><span class="badge badge-neutral">1 pt</span> <a href="instructor-quiz-question.html" class="btn btn-ghost btn-sm">Edit</a></div>
+                  </div>
+                  <p class="text-sm" style="margin-bottom:12px">useEffect selalu dijalankan setelah setiap render.</p>
+                  <div class="quiz-option"><input type="radio" disabled> True</div>
+                  <div class="quiz-option"><input type="radio" checked disabled> False</div>
+                </div>
+                <div class="quiz-question-card">
+                  <div class="quiz-question-header">
+                    <strong>Q3 — Multiple Choice</strong>
+                    <div><span class="badge badge-neutral">2 pts</span> <a href="instructor-quiz-question.html" class="btn btn-ghost btn-sm">Edit</a></div>
+                  </div>
+                  <p class="text-sm" style="margin-bottom:12px">Dependency array kosong [] berarti useEffect dijalankan...</p>
+                  <div class="quiz-option"><input type="radio" checked disabled> Sekali saat mount</div>
+                  <div class="quiz-option"><input type="radio" disabled> Setiap render</div>
+                  <div class="quiz-option"><input type="radio" disabled> Tidak pernah</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-actions" style="margin-top:16px;border:none">
+              <button class="btn btn-primary">Save Quiz</button>
+              <a href="instructor-quiz.html" class="btn btn-secondary">Cancel</a>
+            </div>
+          </div>
+
+          <div class="admin-form-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Quiz Stats</span></div>
+              <div class="card-body" style="font-size:13px">
+                <div class="report-metric-row"><span>Total attempts</span><strong>142</strong></div>
+                <div class="report-metric-row"><span>Passing rate</span><strong style="color:var(--color-success)">81%</strong></div>
+                <div class="report-metric-row"><span>Avg score</span><strong>78%</strong></div>
+                <div class="report-metric-row"><span>Avg time</span><strong>18 min</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

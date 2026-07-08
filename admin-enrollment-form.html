@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Manual Enrollment — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="enrollment" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-enrollment.html">Enrollment</a> / <span class="current">Manual</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-danger">Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Manual Enrollment</h1>
+          <p>Daftarkan student ke course secara manual</p>
+        </div>
+
+        <div class="card" style="max-width:560px">
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Student</label>
+              <select class="select">
+                <option>Pilih student...</option>
+                <option>Ahmad Rizki — ahmad.rizki@email.com</option>
+                <option>Sinta Dewi — sinta.dewi@email.com</option>
+                <option>Fajar Nugroho — fajar.nugroho@email.com</option>
+                <option>Maya Sari — maya.sari@email.com</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Course</label>
+              <select class="select">
+                <option>Pilih course...</option>
+                <option>React &amp; Modern Frontend</option>
+                <option>TypeScript Mastery</option>
+                <option>DevOps &amp; Deployment</option>
+                <option>GraphQL APIs</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Enrollment Status</label>
+              <select class="select">
+                <option selected>Active</option>
+                <option>Pending</option>
+              </select>
+            </div>
+            <label class="form-checkbox" style="margin-bottom:20px">
+              <input type="checkbox" checked> Kirim notifikasi email ke student
+            </label>
+            <div class="admin-form-actions">
+              <button class="btn btn-primary">Enroll Student</button>
+              <a href="admin-enrollment.html" class="btn btn-secondary">Cancel</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

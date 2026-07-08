@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Messages — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .msg-layout { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - var(--topbar-height)); }
+    .msg-sidebar { border-right: 1px solid var(--color-border); background: var(--color-surface); overflow-y: auto; }
+    .msg-sidebar-header { padding: 16px 18px; border-bottom: 1px solid var(--color-border-light); display: flex; justify-content: space-between; align-items: center; }
+    .msg-thread { display: flex; flex-direction: column; height: calc(100vh - var(--topbar-height)); }
+    .msg-thread-header { padding: 16px 24px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 12px; }
+    .msg-body { flex: 1; padding: 24px; overflow-y: auto; background: var(--color-bg); }
+    .msg-bubble { max-width: 70%; padding: 12px 16px; border-radius: var(--radius-lg); font-size: 14px; line-height: 1.55; margin-bottom: 12px; }
+    .msg-bubble.received { background: var(--color-surface); border: 1px solid var(--color-border); }
+    .msg-bubble.sent { background: var(--color-primary); color: white; margin-left: auto; }
+    .msg-compose { padding: 16px 24px; border-top: 1px solid var(--color-border); display: flex; gap: 10px; background: var(--color-surface); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="messages"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb"><span class="current">Messages</span></div>
+      </header>
+      <div class="msg-layout">
+        <div class="msg-sidebar">
+          <div class="msg-sidebar-header">
+            <strong style="font-size:15px">Inbox</strong>
+            <span class="badge badge-primary">2 unread</span>
+          </div>
+          <div class="msg-item unread">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#34d399,#059669)">BS</div>
+            <div class="msg-content">
+              <div style="display:flex;justify-content:space-between"><span class="msg-sender">Budi Santoso</span><span class="msg-time">10:24</span></div>
+              <div class="msg-preview">Feedback assignment Anda sudah saya review...</div>
+            </div>
+          </div>
+          <div class="msg-item unread">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#818cf8,#5b5bd6)">SR</div>
+            <div class="msg-content">
+              <div style="display:flex;justify-content:space-between"><span class="msg-sender">Siti Rahayu</span><span class="msg-time">Kemarin</span></div>
+              <div class="msg-preview">Jangan lupa submit REST API project sebelum...</div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#f472b6,#ec4899)">DL</div>
+            <div class="msg-content">
+              <div style="display:flex;justify-content:space-between"><span class="msg-sender">Dewi Lestari</span><span class="msg-time">3 Jun</span></div>
+              <div class="msg-preview">Selamat atas penyelesaian kursus HTML/CSS!</div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:var(--color-border)">SL</div>
+            <div class="msg-content">
+              <div style="display:flex;justify-content:space-between"><span class="msg-sender">Dygital Learn</span><span class="msg-time">1 Jun</span></div>
+              <div class="msg-preview">Welcome to Full-Stack Cohort 2026! 🎉</div>
+            </div>
+          </div>
+        </div>
+        <div class="msg-thread">
+          <div class="msg-thread-header">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#34d399,#059669)">BS</div>
+            <div>
+              <div style="font-weight:600">Budi Santoso</div>
+              <div class="text-xs text-muted">Lead Instructor · React &amp; Modern Frontend</div>
+            </div>
+          </div>
+          <div class="msg-body">
+            <div class="msg-bubble received">
+              <div class="text-xs text-muted" style="margin-bottom:4px">Budi Santoso · 10:20</div>
+              Halo Ahmad! Feedback assignment Counter App Anda sudah saya review. Overall bagus — state management sudah benar. Untuk Todo App assignment berikutnya, pertimbangkan custom hook untuk localStorage.
+            </div>
+            <div class="msg-bubble sent">
+              <div class="text-xs" style="margin-bottom:4px;opacity:0.8">Anda · 10:24</div>
+              Terima kasih Pak Budi! Saya akan implementasikan useLocalStorage custom hook di Todo App. Apakah ada referensi tambahan yang direkomendasikan?
+            </div>
+            <div class="msg-bubble received">
+              <div class="text-xs text-muted" style="margin-bottom:4px">Budi Santoso · 10:26</div>
+              Cek modul 3.5 tentang Custom Hooks — ada contoh lengkap di sana. Kalau ada pertanyaan, bisa tanya di forum juga.
+            </div>
+          </div>
+          <div class="msg-compose">
+            <input type="text" class="input" placeholder="Tulis pesan..." style="flex:1" value="">
+            <button class="btn btn-primary">Kirim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Build a Todo App — Assignment — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .assignment-page { padding: 28px 32px 48px; max-width: 1100px; }
+
+    .assignment-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 20px;
+    }
+
+    .assignment-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .assignment-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Instructions */
+    .instructions-section { margin-bottom: 28px; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .instructions-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+    }
+
+    .instructions-body p { margin-bottom: 14px; }
+    .instructions-body ol { margin: 0 0 14px 20px; }
+    .instructions-body li { margin-bottom: 6px; }
+
+    .requirements-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .requirement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--color-border-light);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    .requirement-item svg { flex-shrink: 0; margin-top: 2px; color: var(--color-primary); }
+
+    /* Upload Area */
+    .upload-area {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      background: var(--color-surface);
+    }
+
+    .upload-area:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-subtle);
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      color: var(--color-primary);
+    }
+
+    .upload-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .upload-desc { font-size: 13px; color: var(--color-text-muted); }
+    .upload-formats { font-size: 11px; color: var(--color-text-muted); margin-top: 10px; }
+
+    .uploaded-files { margin-top: 16px; }
+
+    .uploaded-file {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      background: var(--color-surface);
+    }
+
+    .file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--color-info-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-info);
+    }
+
+    .file-info { flex: 1; }
+    .file-name { font-size: 13px; font-weight: 600; }
+    .file-size { font-size: 11px; color: var(--color-text-muted); }
+
+    /* Sidebar Cards */
+    .sidebar-cards { display: flex; flex-direction: column; gap: 16px; }
+
+    .deadline-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-warning-light);
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    .deadline-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #b45309;
+      margin-bottom: 6px;
+    }
+
+    .deadline-date {
+      font-size: 20px;
+      font-weight: 700;
+      color: #92400e;
+      letter-spacing: -0.02em;
+    }
+
+    .deadline-countdown {
+      font-size: 13px;
+      color: #b45309;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-card { padding: 20px; }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .status-row:not(:last-child) { border-bottom: 1px solid var(--color-border-light); }
+    .status-label { color: var(--color-text-muted); }
+    .status-value { font-weight: 600; }
+
+    /* Rubric */
+    .rubric-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .rubric-item:last-child { border-bottom: none; }
+
+    .rubric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .rubric-criteria { font-size: 13px; font-weight: 600; }
+    .rubric-points { font-size: 12px; font-weight: 600; color: var(--color-primary); }
+    .rubric-desc { font-size: 12px; color: var(--color-text-muted); line-height: 1.5; }
+
+    /* Feedback */
+    .feedback-card {
+      padding: 20px;
+      border-left: 3px solid var(--color-primary);
+    }
+
+    .feedback-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .feedback-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feedback-name { font-size: 13px; font-weight: 600; }
+    .feedback-role { font-size: 11px; color: var(--color-text-muted); }
+    .feedback-text { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); }
+    .feedback-grade {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-success-light);
+      color: #047857;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Timeline */
+    .timeline { list-style: none; position: relative; padding-left: 24px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--color-border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -24px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    .timeline-item.active .timeline-dot {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    .timeline-item.completed .timeline-dot {
+      border-color: var(--color-success);
+      background: var(--color-success);
+    }
+
+    .timeline-time { font-size: 11px; color: var(--color-text-muted); margin-bottom: 2px; }
+    .timeline-title { font-size: 13px; font-weight: 600; }
+    .timeline-desc { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .submit-info { font-size: 13px; color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="assignment"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <span>Assignments</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Full-Stack Web Dev</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="current">Build a Todo App</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-warning">Due in 2 days</span>
+        </div>
+      </header>
+
+      <div class="assignment-page">
+        <div class="assignment-header">
+          <div>
+            <h1>Build a Todo App with React Hooks</h1>
+            <div class="assignment-meta">
+              <span class="badge badge-primary">Assignment #4</span>
+              <span>Module 3 — React Hooks</span>
+              <span>·</span>
+              <span>100 poin</span>
+              <span>·</span>
+              <span>Instruktur: Budi Santoso</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="assignment-grid">
+          <div class="assignment-main">
+            <!-- Instructions -->
+            <div class="card instructions-section">
+              <div class="card-body">
+                <h2 class="section-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  Instructions
+                </h2>
+                <div class="instructions-body">
+                  <p>
+                    Buatlah aplikasi Todo sederhana menggunakan React functional components dan Hooks. Aplikasi ini harus mendemonstrasikan pemahaman Anda tentang <strong>useState</strong>, <strong>useEffect</strong>, dan <strong>custom hooks</strong> yang telah dipelajari di modul ini.
+                  </p>
+                  <p>Fitur yang harus diimplementasikan:</p>
+                  <ol>
+                    <li>Menambah todo baru melalui form input</li>
+                    <li>Menandai todo sebagai selesai (toggle checkbox)</li>
+                    <li>Menghapus todo dari daftar</li>
+                    <li>Filter todo berdasarkan status: All, Active, Completed</li>
+                    <li>Menyimpan data ke localStorage menggunakan useEffect</li>
+                  </ol>
+                  <ul class="requirements-list">
+                    <li class="requirement-item">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      Gunakan minimal 1 custom hook (misalnya useLocalStorage)
+                    </li>
+                    <li class="requirement-item">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      Kode harus bebas dari ESLint warnings
+                    </li>
+                    <li class="requirement-item">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      Sertakan README.md dengan instruksi setup dan screenshot
+                    </li>
+                    <li class="requirement-item">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      Deploy ke Vercel atau Netlify dan sertakan link live demo
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Your Submission</span>
+                <span class="badge badge-success">Draft saved</span>
+              </div>
+              <div class="card-body">
+                <div class="upload-area">
+                  <div class="upload-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="upload-title">Drag &amp; drop files here</div>
+                  <div class="upload-desc">or click to browse from your computer</div>
+                  <div class="upload-formats">ZIP, PDF, atau link GitHub · Maks. 25 MB</div>
+                </div>
+
+                <div class="uploaded-files">
+                  <div class="uploaded-file">
+                    <div class="file-icon">ZIP</div>
+                    <div class="file-info">
+                      <div class="file-name">todo-app-react-hooks.zip</div>
+                      <div class="file-size">2.4 MB · Diunggah 5 Jun 2026, 21:14</div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Remove</button>
+                  </div>
+                </div>
+
+                <div style="margin-top:16px">
+                  <label class="text-sm text-secondary" style="display:block;margin-bottom:6px;font-weight:500">Link Repository / Live Demo</label>
+                  <input type="url" class="input" value="https://github.com/ahmadrizki/todo-app-hooks" placeholder="https://github.com/username/repo">
+                </div>
+
+                <div class="submit-bar">
+                  <span class="submit-info">Percobaan ke-1 · Terakhir disimpan 5 menit lalu</span>
+                  <div style="display:flex;gap:8px">
+                    <button class="btn btn-secondary">Save Draft</button>
+                    <button class="btn btn-primary">Submit Assignment</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teacher Feedback (from previous attempt) -->
+            <div class="card" style="margin-top:24px">
+              <div class="card-header">
+                <span class="card-title">Teacher Feedback</span>
+                <span class="badge badge-neutral">Assignment #3</span>
+              </div>
+              <div class="card-body">
+                <div class="feedback-card" style="border:none;padding:0">
+                  <div class="feedback-author">
+                    <div class="feedback-avatar">BS</div>
+                    <div>
+                      <div class="feedback-name">Budi Santoso</div>
+                      <div class="feedback-role">Lead Instructor · Full-Stack Web Dev</div>
+                    </div>
+                  </div>
+                  <p class="feedback-text">
+                    Implementasi counter app Anda sudah bagus! State management dengan useState sudah benar, dan pemisahan komponen cukup rapi. Untuk improvement: pertimbangkan menggunakan functional update pattern pada setState untuk menghindari stale closure, terutama di handler yang dipanggil secara async. Overall, kerja yang solid.
+                  </p>
+                  <div class="feedback-grade">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Grade: A- (92/100)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar -->
+          <div class="sidebar-cards">
+            <!-- Deadline Card -->
+            <div class="deadline-card">
+              <div class="deadline-label">Deadline</div>
+              <div class="deadline-date">9 Juni 2026</div>
+              <div class="deadline-countdown">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                2 hari 14 jam tersisa
+              </div>
+            </div>
+
+            <!-- Submission Status -->
+            <div class="card status-card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Submission Status</span>
+              </div>
+              <div class="card-body" style="padding:0 20px 16px">
+                <div class="status-row">
+                  <span class="status-label">Status</span>
+                  <span class="badge badge-warning">Draft</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Attempt</span>
+                  <span class="status-value">1 of 3</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Submitted</span>
+                  <span class="status-value">—</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Grade</span>
+                  <span class="status-value">Pending</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Late penalty</span>
+                  <span class="status-value">-10% per day</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rubric Card -->
+            <div class="card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Grading Rubric</span>
+                <span class="text-sm text-muted">100 pts</span>
+              </div>
+              <div class="card-body" style="padding:0 20px 16px">
+                <div class="rubric-item">
+                  <div class="rubric-header">
+                    <span class="rubric-criteria">Functionality</span>
+                    <span class="rubric-points">30 pts</span>
+                  </div>
+                  <p class="rubric-desc">Semua fitur CRUD todo berfungsi dengan benar, filter bekerja, data persist di localStorage.</p>
+                </div>
+                <div class="rubric-item">
+                  <div class="rubric-header">
+                    <span class="rubric-criteria">React Hooks Usage</span>
+                    <span class="rubric-points">25 pts</span>
+                  </div>
+                  <p class="rubric-desc">Penggunaan useState, useEffect, dan minimal 1 custom hook yang tepat.</p>
+                </div>
+                <div class="rubric-item">
+                  <div class="rubric-header">
+                    <span class="rubric-criteria">Code Quality</span>
+                    <span class="rubric-points">20 pts</span>
+                  </div>
+                  <p class="rubric-desc">Struktur komponen rapi, naming convention konsisten, bebas ESLint warnings.</p>
+                </div>
+                <div class="rubric-item">
+                  <div class="rubric-header">
+                    <span class="rubric-criteria">UI/UX</span>
+                    <span class="rubric-points">15 pts</span>
+                  </div>
+                  <p class="rubric-desc">Interface intuitif, responsive, dan accessible.</p>
+                </div>
+                <div class="rubric-item">
+                  <div class="rubric-header">
+                    <span class="rubric-criteria">Documentation</span>
+                    <span class="rubric-points">10 pts</span>
+                  </div>
+                  <p class="rubric-desc">README lengkap dengan setup guide, screenshot, dan link live demo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Timeline -->
+            <div class="card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Activity Timeline</span>
+              </div>
+              <div class="card-body" style="padding:8px 20px 16px">
+                <ul class="timeline">
+                  <li class="timeline-item active">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">5 Jun 2026, 21:14</div>
+                    <div class="timeline-title">Draft saved</div>
+                    <div class="timeline-desc">todo-app-react-hooks.zip diunggah</div>
+                  </li>
+                  <li class="timeline-item completed">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">4 Jun 2026, 15:30</div>
+                    <div class="timeline-title">Assignment opened</div>
+                    <div class="timeline-desc">Anda mulai mengerjakan tugas ini</div>
+                  </li>
+                  <li class="timeline-item completed">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">1 Jun 2026, 09:00</div>
+                    <div class="timeline-title">Assignment published</div>
+                    <div class="timeline-desc">Budi Santoso mempublish tugas</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

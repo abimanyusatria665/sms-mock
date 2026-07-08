@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Create Course — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="courses" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-courses.html">Courses</a> / <span class="current">Create</span>
+        </div>
+        <div class="topbar-right"><span class="badge badge-danger">Admin</span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Create Course</h1>
+          <p>Buat course baru dan assign instructor</p>
+        </div>
+
+        <div class="admin-form-grid">
+          <div class="card">
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Course Title</label>
+                <input type="text" class="input" placeholder="Nama course">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="textarea" style="min-height:100px" placeholder="Deskripsi singkat course..."></textarea>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select class="select">
+                    <option>Web Development</option>
+                    <option>Data Science</option>
+                    <option>DevOps</option>
+                    <option>Design</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Instructor</label>
+                  <select class="select">
+                    <option>Budi Santoso</option>
+                    <option>Rizky Pratama</option>
+                    <option>Siti Rahayu</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+                <div class="form-group">
+                  <label class="form-label">Difficulty</label>
+                  <select class="select">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Duration</label>
+                  <input type="text" class="input" placeholder="e.g. 6 weeks">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select class="select">
+                    <option selected>Draft</option>
+                    <option>Published</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary">Create Course</button>
+                <a href="admin-courses.html" class="btn btn-secondary">Cancel</a>
+              </div>
+            </div>
+          </div>
+          <div class="admin-form-sidebar">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Thumbnail</span></div>
+              <div class="card-body">
+                <div class="thumb-upload">
+                  <span style="font-size:24px">🖼️</span>
+                  <span>Upload thumbnail</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ahmad Rizki — Profile — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <script src="js/theme.js"></script>
+  <style>
+    .profile-page { max-width: 1100px; margin: 0 auto; padding: 0 32px 48px; }
+
+    /* Profile Header */
+    .profile-header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 32px 0 24px;
+      margin-bottom: 24px;
+    }
+
+    .profile-header-inner {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6 0%, #818cf8 50%, #5b5bd6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 42px;
+      font-weight: 700;
+      border: 4px solid var(--color-surface);
+      box-shadow: var(--shadow-md);
+      flex-shrink: 0;
+    }
+
+    .profile-info { flex: 1; }
+
+    .profile-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .profile-username {
+      font-size: 16px;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+
+    .profile-bio {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-meta span { display: flex; align-items: center; gap: 5px; }
+
+    .profile-actions { display: flex; gap: 8px; }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      gap: 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--color-border-light);
+      margin-top: 20px;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-item-value { font-size: 20px; font-weight: 700; color: var(--color-text); }
+    .stat-item-label { font-size: 12px; color: var(--color-text-muted); }
+
+    /* Profile Layout */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Section */
+    .profile-section { margin-bottom: 24px; }
+
+    .profile-section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    /* Activity Timeline */
+    .activity-timeline { list-style: none; }
+
+    .activity-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .activity-item:last-child { border-bottom: none; }
+
+    .activity-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .activity-icon.lesson { background: var(--color-info-light); }
+    .activity-icon.quiz { background: var(--color-warning-light); }
+    .activity-icon.assignment { background: var(--color-primary-light); }
+    .activity-icon.badge { background: var(--color-success-light); }
+
+    .activity-content { flex: 1; }
+    .activity-text { font-size: 14px; line-height: 1.5; }
+    .activity-text strong { font-weight: 600; }
+    .activity-time { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+
+    /* Completed Courses */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .course-card {
+      padding: 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      transition: all var(--transition);
+    }
+
+    .course-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-sm); }
+
+    .course-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .course-card-title { font-size: 14px; font-weight: 600; }
+    .course-card-grade {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--color-success-light);
+      color: #047857;
+    }
+
+    .course-card-meta { font-size: 12px; color: var(--color-text-muted); }
+    .course-card-progress { margin-top: 10px; }
+
+    /* Certificates */
+    .cert-grid { display: flex; flex-direction: column; gap: 10px; }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .cert-item:hover { border-color: var(--color-primary); }
+
+    .cert-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .cert-info { flex: 1; }
+    .cert-name { font-size: 13px; font-weight: 600; }
+    .cert-date { font-size: 11px; color: var(--color-text-muted); }
+
+    /* Badges */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .badge-item {
+      text-align: center;
+      padding: 14px 8px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      transition: all var(--transition);
+    }
+
+    .badge-item:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+    .badge-item.locked { opacity: 0.4; }
+    .badge-item.locked:hover { transform: none; }
+
+    .badge-emoji { font-size: 28px; margin-bottom: 6px; }
+    .badge-name { font-size: 11px; font-weight: 600; }
+
+    /* Skills */
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-tag {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .skill-tag:hover { border-color: var(--color-primary); }
+
+    .skill-tag.advanced { background: var(--color-success-light); color: #047857; }
+    .skill-tag.intermediate { background: var(--color-info-light); color: #1d4ed8; }
+    .skill-tag.beginner { background: var(--color-border-light); color: var(--color-text-secondary); }
+
+    /* Sidebar Cards */
+    .sidebar-card { margin-bottom: 16px; }
+
+    .achievement-highlight {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .achievement-highlight:last-child { border-bottom: none; }
+
+    .achievement-highlight-icon { font-size: 24px; }
+    .achievement-highlight-info { flex: 1; }
+    .achievement-highlight-name { font-size: 13px; font-weight: 600; }
+    .achievement-highlight-date { font-size: 11px; color: var(--color-text-muted); }
+
+    /* Contribution Graph (GitHub-style) */
+    .contribution-graph {
+      display: grid;
+      grid-template-columns: repeat(26, 1fr);
+      gap: 3px;
+      margin-top: 8px;
+    }
+
+    .contrib-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background: var(--color-border-light);
+    }
+
+    .contrib-cell.l1 { background: #c4b5fd; }
+    .contrib-cell.l2 { background: #a78bfa; }
+    .contrib-cell.l3 { background: #7c3aed; }
+    .contrib-cell.l4 { background: #5b21b6; }
+
+    .contrib-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .contrib-legend .contrib-cell { width: 12px; height: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="profile"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <span class="current">Profile</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm">Edit Profile</button>
+          <button class="btn btn-ghost btn-sm">Share Profile</button>
+        </div>
+      </header>
+
+      <div class="profile-page">
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-header-inner">
+            <div class="profile-avatar">AR</div>
+            <div class="profile-info">
+              <h1 class="profile-name">Ahmad Rizki</h1>
+              <div class="profile-username">@ahmadrizki · Full-Stack Web Development Cohort 2026</div>
+              <p class="profile-bio">
+                Aspiring full-stack developer dari Bandung. Passionate tentang React, modern web architecture, dan building products yang impactful. Currently learning advanced React patterns dan backend dengan Node.js.
+              </p>
+              <div class="profile-meta">
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Bandung, Indonesia
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  Joined Jan 2026
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                  github.com/ahmadrizki
+                </span>
+              </div>
+              <div class="profile-actions">
+                <button class="btn btn-primary btn-sm">Edit Profile</button>
+                <button class="btn btn-secondary btn-sm">Download CV</button>
+              </div>
+              <div class="stats-bar">
+                <div class="stat-item">
+                  <div class="stat-item-value">4</div>
+                  <div class="stat-item-label">Courses</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">18</div>
+                  <div class="stat-item-label">Assignments</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">12</div>
+                  <div class="stat-item-label">Quizzes</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">3.72</div>
+                  <div class="stat-item-label">GPA</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">14</div>
+                  <div class="stat-item-label">Day Streak</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-item-value">8</div>
+                  <div class="stat-item-label">Badges</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <!-- Main Column -->
+          <div class="profile-main">
+            <!-- Learning Activity -->
+            <div class="profile-section card">
+              <div class="card-body">
+                <h2 class="profile-section-title">Learning Activity</h2>
+                <p class="text-sm text-muted" style="margin-bottom:12px">186 aktivitas belajar dalam 6 bulan terakhir</p>
+                <div class="contribution-graph">
+                  <div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div>
+                  <div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div>
+                  <div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div>
+                  <div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div>
+                  <div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div>
+                  <div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div>
+                  <div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div>
+                </div>
+                <div class="contrib-legend">
+                  Less
+                  <div class="contrib-cell"></div>
+                  <div class="contrib-cell l1"></div>
+                  <div class="contrib-cell l2"></div>
+                  <div class="contrib-cell l3"></div>
+                  <div class="contrib-cell l4"></div>
+                  More
+                </div>
+
+                <div class="divider"></div>
+
+                <ul class="activity-timeline">
+                  <li class="activity-item">
+                    <div class="activity-icon lesson">📖</div>
+                    <div class="activity-content">
+                      <div class="activity-text">Completed lesson <strong>Understanding useEffect and Side Effects</strong> in React Hooks module</div>
+                      <div class="activity-time">Today at 14:32 · Full-Stack Web Dev</div>
+                    </div>
+                  </li>
+                  <li class="activity-item">
+                    <div class="activity-icon quiz">❓</div>
+                    <div class="activity-content">
+                      <div class="activity-text">Scored <strong>85%</strong> on Module 3 Quiz — React Hooks</div>
+                      <div class="activity-time">Yesterday at 20:15 · Full-Stack Web Dev</div>
+                    </div>
+                  </li>
+                  <li class="activity-item">
+                    <div class="activity-icon assignment">📝</div>
+                    <div class="activity-content">
+                      <div class="activity-text">Submitted assignment <strong>Counter App with useState</strong> — Grade: A- (92/100)</div>
+                      <div class="activity-time">3 Jun 2026 · Full-Stack Web Dev</div>
+                    </div>
+                  </li>
+                  <li class="activity-item">
+                    <div class="activity-icon badge">🏅</div>
+                    <div class="activity-content">
+                      <div class="activity-text">Earned badge <strong>14-Day Streak</strong> for consistent learning</div>
+                      <div class="activity-time">2 Jun 2026</div>
+                    </div>
+                  </li>
+                  <li class="activity-item">
+                    <div class="activity-icon lesson">📖</div>
+                    <div class="activity-content">
+                      <div class="activity-text">Completed course <strong>Database Design &amp; SQL</strong> with grade A (90.7)</div>
+                      <div class="activity-time">28 Mei 2026</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Completed Courses -->
+            <div class="profile-section card">
+              <div class="card-body">
+                <h2 class="profile-section-title">Completed Courses</h2>
+                <div class="course-grid">
+                  <div class="course-card">
+                    <div class="course-card-header">
+                      <span class="course-card-title">HTML &amp; CSS Fundamentals</span>
+                      <span class="course-card-grade">A</span>
+                    </div>
+                    <div class="course-card-meta">Dewi Lestari · Selesai 15 Mar 2026</div>
+                    <div class="course-card-progress">
+                      <div class="progress-bar"><div class="progress-bar-fill" style="width:100%"></div></div>
+                    </div>
+                  </div>
+                  <div class="course-card">
+                    <div class="course-card-header">
+                      <span class="course-card-title">JavaScript Essentials</span>
+                      <span class="course-card-grade">A</span>
+                    </div>
+                    <div class="course-card-meta">Rizky Pratama · Selesai 12 Apr 2026</div>
+                    <div class="course-card-progress">
+                      <div class="progress-bar"><div class="progress-bar-fill" style="width:100%"></div></div>
+                    </div>
+                  </div>
+                  <div class="course-card">
+                    <div class="course-card-header">
+                      <span class="course-card-title">Database Design &amp; SQL</span>
+                      <span class="course-card-grade">A</span>
+                    </div>
+                    <div class="course-card-meta">Andi Wijaya · Selesai 28 Mei 2026</div>
+                    <div class="course-card-progress">
+                      <div class="progress-bar"><div class="progress-bar-fill" style="width:100%"></div></div>
+                    </div>
+                  </div>
+                  <div class="course-card">
+                    <div class="course-card-header">
+                      <span class="course-card-title">React &amp; Modern Frontend</span>
+                      <span class="course-card-grade" style="background:var(--color-info-light);color:#1d4ed8">In Progress</span>
+                    </div>
+                    <div class="course-card-meta">Budi Santoso · 62% selesai</div>
+                    <div class="course-card-progress">
+                      <div class="progress-bar"><div class="progress-bar-fill" style="width:62%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="profile-section card">
+              <div class="card-body">
+                <h2 class="profile-section-title">Skills</h2>
+                <div class="skills-list">
+                  <span class="skill-tag advanced">React</span>
+                  <span class="skill-tag advanced">JavaScript (ES6+)</span>
+                  <span class="skill-tag advanced">HTML &amp; CSS</span>
+                  <span class="skill-tag intermediate">Node.js</span>
+                  <span class="skill-tag intermediate">SQL &amp; PostgreSQL</span>
+                  <span class="skill-tag intermediate">Git &amp; GitHub</span>
+                  <span class="skill-tag intermediate">REST APIs</span>
+                  <span class="skill-tag beginner">TypeScript</span>
+                  <span class="skill-tag beginner">Docker</span>
+                  <span class="skill-tag beginner">CI/CD</span>
+                  <span class="skill-tag beginner">AWS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="profile-sidebar">
+            <!-- Certificates -->
+            <div class="sidebar-card card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Certificates</span>
+                <span class="badge badge-primary">3</span>
+              </div>
+              <div class="card-body" style="padding:8px 16px 16px">
+                <div class="cert-grid">
+                  <div class="cert-item">
+                    <div class="cert-icon">📜</div>
+                    <div class="cert-info">
+                      <div class="cert-name">HTML &amp; CSS Fundamentals</div>
+                      <div class="cert-date">Issued 15 Mar 2026 · ID: SIM-2026-0847</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </div>
+                  <div class="cert-item">
+                    <div class="cert-icon">📜</div>
+                    <div class="cert-info">
+                      <div class="cert-name">JavaScript Essentials</div>
+                      <div class="cert-date">Issued 12 Apr 2026 · ID: SIM-2026-1203</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </div>
+                  <div class="cert-item">
+                    <div class="cert-icon">📜</div>
+                    <div class="cert-info">
+                      <div class="cert-name">Database Design &amp; SQL</div>
+                      <div class="cert-date">Issued 28 Mei 2026 · ID: SIM-2026-2891</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="sidebar-card card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Achievements</span>
+              </div>
+              <div class="card-body" style="padding:8px 20px 16px">
+                <div class="achievement-highlight">
+                  <span class="achievement-highlight-icon">🏆</span>
+                  <div class="achievement-highlight-info">
+                    <div class="achievement-highlight-name">Top Performer</div>
+                    <div class="achievement-highlight-date">Top 10% di cohort · 1 Jun 2026</div>
+                  </div>
+                </div>
+                <div class="achievement-highlight">
+                  <span class="achievement-highlight-icon">🔥</span>
+                  <div class="achievement-highlight-info">
+                    <div class="achievement-highlight-name">14-Day Streak</div>
+                    <div class="achievement-highlight-date">2 Jun 2026</div>
+                  </div>
+                </div>
+                <div class="achievement-highlight">
+                  <span class="achievement-highlight-icon">⚡</span>
+                  <div class="achievement-highlight-info">
+                    <div class="achievement-highlight-name">Speed Learner</div>
+                    <div class="achievement-highlight-date">Selesaikan modul 2x lebih cepat · 20 Mei 2026</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="sidebar-card card">
+              <div class="card-header" style="padding:16px 20px">
+                <span class="card-title" style="font-size:14px">Badges</span>
+                <span class="text-sm text-muted">8/12</span>
+              </div>
+              <div class="card-body" style="padding:12px 16px 16px">
+                <div class="badges-grid">
+                  <div class="badge-item">
+                    <div class="badge-emoji">🎯</div>
+                    <div class="badge-name">First Quiz</div>
+                  </div>
+                  <div class="badge-item">
+                    <div class="badge-emoji">📚</div>
+                    <div class="badge-name">Bookworm</div>
+                  </div>
+                  <div class="badge-item">
+                    <div class="badge-emoji">💻</div>
+                    <div class="badge-name">Code Ninja</div>
+                  </div>
+                  <div class="badge-item">
+                    <div class="badge-emoji">🔥</div>
+                    <div class="badge-name">Streak 14</div>
+                  </div>
+                  <div class="badge-item">
+                    <div class="badge-emoji">🏆</div>
+                    <div class="badge-name">Top 10%</div>
+                  </div>
+                  <div class="badge-item">
+                    <div class="badge-emoji">⚡</div>
+                    <div class="badge-name">Speed Run</div>
+                  </div>
+                  <div class="badge-item locked">
+                    <div class="badge-emoji">🎖️</div>
+                    <div class="badge-name">Perfect</div>
+                  </div>
+                  <div class="badge-item locked">
+                    <div class="badge-emoji">🌟</div>
+                    <div class="badge-name">Mentor</div>
+                  </div>
+                  <div class="badge-item locked">
+                    <div class="badge-emoji">🚀</div>
+                    <div class="badge-name">Deploy Pro</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>

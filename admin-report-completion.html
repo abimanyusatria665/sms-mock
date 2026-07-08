@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Completion Report — Admin — Dygital Learn</title>
+  <link rel="stylesheet" href="css/lms-shared.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="lms-sidebar" data-page="reports" data-role="admin"></aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <a href="admin.html">Admin</a> / <a href="admin-reports.html">Reports</a> / <span class="current">Completion</span>
+        </div>
+        <div class="topbar-right"><button class="btn btn-secondary btn-sm">Export PDF</button></div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Completion Report</h1>
+          <p>Tingkat penyelesaian course secara keseluruhan</p>
+        </div>
+
+        <div class="admin-stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="admin-stat"><div class="admin-stat-value">58%</div><div class="admin-stat-label">Overall Completion Rate</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">720</div><div class="admin-stat-label">Total Completed</div></div>
+          <div class="admin-stat"><div class="admin-stat-value">+4.2%</div><div class="admin-stat-label">vs Last Month</div></div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Completion by Month</span></div>
+            <div class="card-body">
+              <div class="bar-chart">
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:60%"></div><span class="bar-chart-label">Jan</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:75%"></div><span class="bar-chart-label">Feb</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:55%"></div><span class="bar-chart-label">Mar</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:90%"></div><span class="bar-chart-label">Apr</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:80%"></div><span class="bar-chart-label">May</span></div>
+                <div class="bar-chart-item"><div class="bar-chart-bar" style="height:100%"></div><span class="bar-chart-label">Jun</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">By Category</span></div>
+            <div class="card-body" style="font-size:13px">
+              <div class="report-metric-row"><span>Web Development</span><strong style="color:var(--color-success)">64%</strong></div>
+              <div class="report-metric-row"><span>Data Science</span><strong>52%</strong></div>
+              <div class="report-metric-row"><span>DevOps</span><strong style="color:var(--color-warning)">44%</strong></div>
+              <div class="report-metric-row"><span>Design</span><strong style="color:var(--color-success)">68%</strong></div>
+              <div class="report-metric-row"><span>Business</span><strong>49%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Course</th><th>Enrolled</th><th>In Progress</th><th>Completed</th><th>Dropped</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td><strong>React &amp; Modern Frontend</strong></td><td>84</td><td>32</td><td>52</td><td>0</td><td><span class="badge badge-success">62%</span></td></tr>
+              <tr><td><strong>TypeScript Mastery</strong></td><td>62</td><td>24</td><td>38</td><td>0</td><td><span class="badge badge-success">61%</span></td></tr>
+              <tr><td><strong>DevOps &amp; Deployment</strong></td><td>41</td><td>23</td><td>18</td><td>0</td><td><span class="badge badge-warning">44%</span></td></tr>
+              <tr><td><strong>GraphQL APIs</strong></td><td>28</td><td>16</td><td>12</td><td>0</td><td><span class="badge badge-warning">43%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/nav-data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mobile-shell.js"></script>
+</body>
+</html>
